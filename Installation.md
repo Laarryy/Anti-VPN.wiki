@@ -9,7 +9,7 @@ This section is for servers that are intended to be hooked into a network, set b
 To set Anti-VPN up for a network, drop the jar into the plugins folder and restart the server. Once the server has started up, modify the configuration file to use MySQL instead of SQLite. RabbitMQ and/or Redis are optional but highly recommended if you have multiple servers. You may find more information on modifying the configuration using the configuration guide [here](https://github.com/egg82/AntiVPN/wiki/Configuration).
 
 ### Syncing data between servers
-In order for data to sync, you **must** be using a remote database option (outlined in the [Storage](https://github.com/egg82/AntiVPN/wiki/Installation#Storage) section below) **or** a stable Redis.
+In order for data to sync, you **must** be using a remote database option (outlined in the [Storage](https://github.com/egg82/AntiVPN/wiki/Installation#Storage) section below) **and/or** a stable Redis.
 
 When using a remote database, any updates will be pushed to other servers via a rudimentary messaging table. This table is refreshed every few seconds on all servers connected to it. While not instant, it does work and it's there in case Redis or RabbitMQ are down or disabled.
 
