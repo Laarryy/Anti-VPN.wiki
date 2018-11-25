@@ -25,7 +25,6 @@ Contents
   * Errors
 
 ### Features
-* Algorithm
 * Plugin Support
   * PLAN
   * PlaceholderAPI
