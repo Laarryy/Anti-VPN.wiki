@@ -4,13 +4,13 @@ Contents
 * Why Anti-VPN?
 
 ### Setup
-* Installation
-  * Single
-  * Network
+* [Installation](https://github.com/egg82/AntiVPN/wiki/Installation)
+  * [Single](https://github.com/egg82/AntiVPN/wiki/Installation#Single)
+  * [Network](https://github.com/egg82/AntiVPN/wiki/Installation#Network)
     * Syncing data between servers
-  * Storage
-  * Requirements
-  * Compatibility
+  * [Storage](https://github.com/egg82/AntiVPN/wiki/Installation#Storage)
+  * [Requirements](https://github.com/egg82/AntiVPN/wiki/Installation#Requirements)
+  * [Compatibility](https://github.com/egg82/AntiVPN/wiki/Installation#Compatibility)
 * Usage
 * Configuration
   * Storage
