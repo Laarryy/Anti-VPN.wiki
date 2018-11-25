@@ -26,8 +26,6 @@ Contents
 
 ### Features
 * Algorithm
-  * Cascade
-  * Consensus
 * Plugin Support
   * PLAN
   * PlaceholderAPI
