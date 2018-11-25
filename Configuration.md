@@ -1,0 +1,98 @@
+## Storage
+The "storage" section is how Anti-VPN stores long-term data. Let's break the section down.
+
+```YAML
+storage:
+```
+The "method" is how the data will be stored. The current storage methods are outlined [here](https://github.com/egg82/AntiVPN/wiki/Installation#storage).
+```YAML
+  method: 'sqlite'
+```
+The "data" section gives a way to connect to a remote database and defines how the data is organized. You may specify a remote database address, username, password, and in the case of MongoDB the connection prefix and uri.
+
+You may also specify the database name (which in the case of remote databases will need to be created first) and and table prefix (in case you want to use a "global" database.)
+```YAML
+  data:
+    address: '127.0.0.1:3306'
+    database: 'avpn'
+    prefix: 'antivpn_'
+    username: ''
+    password: ''
+
+    mongodb:
+      collection-prefix: ''
+      connection-uri: ''
+```
+The "settings" section allows to set the number of connections in the pool and various connection timeout, lifetime, and encoding settings.
+
+The "max-pool-size" is the maximum number of connections the plugin will make to a given database. The "min-idle" is the minimum number of connections the plugin will keepalive after non-use. It's generally good practive to keep these two numbers the same.
+
+The "max-lifetime" is how long a connection will live for before being re-created, and "timeout" is how long the plugin will wait before giving up on a new connection. Generally you won't need to touch these, but if your database setup is different then you may want to have a second look.
+
+Similarly, the "properties" section defines what encoding to use and whether not not to use unicode. Generally you won't need to change these, but they're here if you do.
+```YAML
+  settings:
+    max-pool-size: 2
+    min-idle: 2
+    max-lifetime: 1800000 # 30 minutes
+    timeout: 5000 # 5 seconds
+
+    properties:
+      unicode: true
+      encoding: 'utf8'
+```
+
+## Redis/RabbitMQ
+The "Redis" and "RabbitMQ" sections allow you to connect to an existing Redis or RabbitMQ installation so they may be used for cache storage or to push instant updates across servers.
+
+If you use Redis, set "enabled" here to true and fill in the address (+port, if needed) and password (if needed) for the Redis installation.
+```YAML
+redis:
+  enabled: false
+  address: '127.0.0.1:6379'
+  password: ''
+```
+If you use RabbitMQ, set "enabled" here to true and fill in the address (+port, if needed) and username/password for the Rabbit installation.
+```YAML
+rabbitmq:
+  enabled: false
+  address: '127.0.0.1:5672'
+  username: 'guest'
+  password: 'guest'
+```
+
+## Sources
+Sources are how the plugin determines whether or not an IP is "bad"- sadly, the plugin itself is not magical and does not automatically "know" anything about a player or their IP. Instead, when a player logs in it grabs their IP and sends it off to various sources which then return a result- "good" or "bad"- which the plugin then stores and uses itself.
+
+```YAML
+sources:
+```
+The "cacheTime" defines how long to keep IP results for before forcibly fetching new results from sources. As the internet changes frequently, keeping these values for too long may give you bad results. However, not keeping these values for long enough will force the plugin to continually fetch new results and will run you out of source credits (or make the sources very angry with you) very quickly.
+```YAML
+  cacheTime: '6hours'
+```
+The "order" is used in "cascade" mode (explained below). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
+```YAML
+  order:
+  - 'iphub'
+  - 'proxycheck'
+  - 'getipintel'
+  - 'ipqualityscore'
+  - 'ipdetector'
+  - 'vpnblocker'
+  - 'voxprox'
+  - 'shodan'
+```
+The sections below outline various sources for your use. Each section will be slightly different due to the way the services work, but the config does a good job at explaining what each option does. Each source will also have an "enabled" option defining whether or not to actually use the source.
+
+You'll also notice that each source section has a header with some numbers. These numbers represent the overall "accuracy" of each source as tested on the dates provided.
+```YAML
+  X:
+    enabled: false
+    Y: ''
+    Z: 1
+```
+
+## Kick
+
+## General
