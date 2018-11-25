@@ -139,6 +139,7 @@ These are some general/misc options that you may or may not want to play with.
 The "cacheTime" defines how long IPs and results are kept in memory for. This is useful for preventing many sequential lookups to the database or Redis from a single player constantly re-connecting to the server. Generally the in-memory cache will expire itself, but it's good to keep this time low in case there are any problems with desync or results becoming stale.
 ```YAML
 cacheTime: '1minute'
+```
 Enabling "debug" will tell the plugin to print a LOT more information about its actions to the console. This is very useful when debugging the plugin or trying to figure out why you're getting a particular result from a particular player.
 ```YAML
 debug: false
