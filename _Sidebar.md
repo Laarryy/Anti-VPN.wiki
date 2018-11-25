@@ -9,9 +9,14 @@ Contents
   * Network
     * Syncing data between servers
   * Storage
+  * Requirements
+  * Compatibility
 * Usage
 * Configuration
+  * Storage
+  * Redis/RabbitMQ
   * Sources
+  * Kick
 * Commands
 * FAQ
   * Sources
