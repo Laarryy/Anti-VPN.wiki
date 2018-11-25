@@ -12,12 +12,12 @@ Contents
   * [Requirements](https://github.com/egg82/AntiVPN/wiki/Installation#Requirements)
   * [Compatibility](https://github.com/egg82/AntiVPN/wiki/Installation#Compatibility)
 * Usage
-* Configuration
-  * Storage
-  * Redis/RabbitMQ
-  * Sources
-  * Kick
-  * General
+* [Configuration](https://github.com/egg82/AntiVPN/wiki/Configuration)
+  * [Storage](https://github.com/egg82/AntiVPN/wiki/Configuration#Storage)
+  * [Redis/RabbitMQ](https://github.com/egg82/AntiVPN/wiki/Configuration#RedisRabbitMQ)
+  * [Sources](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources)
+  * [Kick](https://github.com/egg82/AntiVPN/wiki/Configuration#Kick)
+  * [General](https://github.com/egg82/AntiVPN/wiki/Configuration#General)
 * Commands
 * Permissions
 * FAQ
