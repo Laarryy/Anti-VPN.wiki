@@ -71,7 +71,7 @@ The "cacheTime" defines how long to keep IP results for before forcibly fetching
 ```YAML
   cacheTime: '6hours'
 ```
-The "order" is used in "cascade" mode (explained below). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
+The "order" is used in "cascade" mode ([explained below](https://github.com/egg82/AntiVPN/wiki/Configuration#Kick)). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
 ```YAML
   order:
   - 'iphub'
@@ -94,5 +94,43 @@ You'll also notice that each source section has a header with some numbers. Thes
 ```
 
 ## Kick
+This section defines whether or not the plugin will take automatic action on players using VPNs or proxies, and how it will do so.
+
+```YAML
+kick:
+```
+If enabled, the plugin will automatically kick players found using a VPN or proxy with the message provided.
+```YAML
+  enabled: true
+  message: '&cPlease disconnect from your proxy or VPN before re-joining!'
+```
+The algorithm determines how the sources for the default kick action are to be used. The options are "cascade" or "consensus".
+
+* When using "cascade" mode, the plugin will run through all the enabled, valid sources [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) one by one and check each as it goes. Once a result is found, it uses that result to determine the validity of an IP (whether or not it's "good" or "bad")
+
+  For example, if you have the default order (iphub, proxycheck, getipintel, etc) it will first check iphub. If iphub returns a "failure" result (service is down, ran out of "credits", etc) it will then check proxycheck. It will continue down this list until a source finally responds with a valid result, telling the plugin whether or not the given IP is "good " or "bad".
+
+* When using "consensus" mode the plugin will request a result from every enabled, valid source [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) at the same time. Once every source has returned with a result, it will then check the ratio of "good" results vs "bad" results to determine the validity of an IP (whether or not it's "good" or "bad")
+
+  For example, if you have only iphub and proxycheck enabled, it will send a request to both of the sources. If iphub says the ip is "bad" and proxycheck says "good" the result will be 0.5 or 50%. If both return "bad" the result will be 1.0 or 100%. Similarly, if both return "good" the result will be 0.0 or "0%"
+
+  If a service returns a "failure" result (service is down, ran out of "credits", etc) it will not count towards the final result. For example, if you have only iphub and proxycheck enabled and iphub returns a "failure" then only proxycheck's result will actually be considered.
+```YAML
+  algorithm:
+    method: 'cascade'
+```
+The "min-consensus" is used with "consensus" mode above. If the returned result is greater than or equal to this number, the IP is considered to be "bad" and the default action is taken against the player.
+
+For example, if the min-consensus is set to 0.6 then at least 60% of the sources must agree that the IP is "bad" before kicking the player.
+```YAML
+    min-consensus: 0.6
+```
+The "ignore" list is a list of IPs to ignore when deciding to check players. This will skip checking for any player that connects from any IP defined here.
+```YAML
+  ignore:
+  - '127.0.0.1'
+  - 'localhost'
+  - '::1'
+```
 
 ## General
