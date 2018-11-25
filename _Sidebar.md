@@ -30,4 +30,4 @@ Contents
   * PlaceholderAPI
 
 ### Developers
-* API
+* [API](https://github.com/egg82/AntiVPN/wiki/API)
