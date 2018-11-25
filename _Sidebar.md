@@ -19,6 +19,7 @@ Contents
   * Kick
   * General
 * Commands
+* Permissions
 * FAQ
   * Sources
   * Errors
