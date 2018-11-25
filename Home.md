@@ -1,3 +1,5 @@
+![](https://www.spigotmc.org/attachments/antivpn-png.352309/)
+
 Welcome to the AntiVPN wiki! You will find installation instructions, documentation, and examples on command and API usage.
 
 ---
