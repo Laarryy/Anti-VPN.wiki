@@ -7,7 +7,7 @@ Contents
 * [Installation](https://github.com/egg82/AntiVPN/wiki/Installation)
   * [Single](https://github.com/egg82/AntiVPN/wiki/Installation#Single)
   * [Network](https://github.com/egg82/AntiVPN/wiki/Installation#Network)
-    * Syncing data between servers
+    * [Syncing data between servers](https://github.com/egg82/AntiVPN/wiki/Installation#syncing-data-between-servers)
   * [Storage](https://github.com/egg82/AntiVPN/wiki/Installation#Storage)
   * [Requirements](https://github.com/egg82/AntiVPN/wiki/Installation#Requirements)
   * [Compatibility](https://github.com/egg82/AntiVPN/wiki/Installation#Compatibility)
