@@ -46,12 +46,12 @@ Anti-VPN downloads some needed libraries at startup and requires an active inter
 ## Compatibility
 Some known compatibility issues are outlined below. Generally these won't affect your server since they're fairly edge-case, but it's good to know about them anyway.
 
-## CraftBukkit & Offline Mode
+### CraftBukkit & Offline Mode
 If your server is using CraftBukkit and running in Offline or Cracked mode, Anti-VPN (and a number of other plugins, for that matter) will not work. This is due to a [CraftBukkit bug regarding the AsyncPlayerPreLoginEvent](https://hub.spigotmc.org/jira/browse/SPIGOT-3541).
 
 Your options are:
 * Switch to Spigot or [Paper](https://papermc.io/) ([You should be using Paper anyway](https://whypaper.emc.gs))
 * Enable online mode
 
-## Older Minecraft versions
+### Older Minecraft versions
 Anti-VPN is not developed to run on Minecraft versions less than 1.8. Even then, if you use it on 1.8-1.8.8 it will (harmlessly) complain every time you start the server simply because 1.8 is incredibly outdated, broken, and insecure and there are plugins nowadays that allow you to accept 1.8 players on any server version- so there's no real reason to use it.
