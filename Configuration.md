@@ -8,7 +8,7 @@ The "method" is how the data will be stored. The current storage methods are out
 ```YAML
   method: 'sqlite'
 ```
-The "data" section gives a way to connect to a remote database and defines how the data is organized. You may specify a remote database address, username, password, and in the case of MongoDB the connection prefix and uri.
+The "data" section gives a way to connect to a remote database and defines how the data is organized. You may specify a remote database address, username, password, whether or not to use SSL, and in the case of MongoDB the connection prefix and uri.
 
 You may also specify the database name (which in the case of remote databases will need to be created first) and and table prefix (in case you want to use a "global" database.)
 ```YAML
@@ -18,6 +18,7 @@ You may also specify the database name (which in the case of remote databases wi
     prefix: 'antivpn_'
     username: ''
     password: ''
+    ssl: false
 
     mongodb:
       collection-prefix: ''
