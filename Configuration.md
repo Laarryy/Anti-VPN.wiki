@@ -79,7 +79,6 @@ The "order" is used in "cascade" mode ([explained below](https://github.com/egg8
   - 'proxycheck'
   - 'getipintel'
   - 'ipqualityscore'
-  - 'ipdetector'
   - 'vpnblocker'
   - 'voxprox'
   - 'shodan'
