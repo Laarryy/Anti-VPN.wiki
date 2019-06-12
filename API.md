@@ -15,55 +15,64 @@ Make sure to use `<scope>provided</scope>` when adding the dependency!
 ## Documentation
 Get the API instance.
 ```Java
-VPNAPI api = VPNAPI.getInstance();
+ExternalAPI api = ExternalAPI.getInstance();
 ```
 API methods
 ```Java
-long getCurrentSQLTime();
-ImmutableMap<String, Optional<Boolean>> testAllSources(String ip); // WARNING: Does not cache results
-Optional<Boolean> getSourceResult(String ip, String sourceName); // WARNING: Does not cache results
-double consensus(String ip, [boolean expensive]);
-boolean cascade(String ip, [boolean expensive]);
+long getCurrentSQLTime() throws APIException;
+Map<String, Optional<Boolean>> testAllSources(String ip) throws APIException; // WARNING: Does not cache results
+boolean getSourceResult(String ip, String sourceName) throws APIException; // WARNING: Does not cache results
+double consensus(String ip, [boolean expensive]) throws APIException;
+boolean cascade(String ip, [boolean expensive]) throws APIException;
 ```
 
 ## Examples
 Detect if a provided IP is a VPN (cascade)
 ```Java
-VPNAPI api = VPNAPI.getInstance();
-if (api.cascade(playerIp)) {
-    // VPN or proxy detected
+ExternalAPI api = ExternalAPI.getInstance();
+try {
+    if (api.cascade(playerIp)) {
+        // VPN or proxy detected
+    }
+} catch (APIException ex) {
+    // Handle exception
 }
 ```
 
 Detect if a provided IP is a VPN (consensus)
 ```Java
-VPNAPI api = VPNAPI.getInstance();
-if (api.consensus(playerIp) >= threshold) { // Anywhere from 0.0 to 1.0
-    // VPN or proxy detected
+ExternalAPI api = ExternalAPI.getInstance();
+try {
+    if (api.consensus(playerIp) >= threshold) { // Anywhere from 0.0 to 1.0
+        // VPN or proxy detected
+    }
+} catch (APIException ex) {
+    // Handle exception
 }
 ```
 
 See which sources detect a given IP as a VPN
 ```Java
-VPNAPI api = VPNAPI.getInstance();
-ImmutableMap<String, Optional<Boolean>> response = api.testAllSources(ip);
-for (Map.Entry<String, Optional<Boolean>> kvp : response.entrySet()) {
-    // kvp.getKey() is the service name
-    // kvp.getValue() is an optional boolean- if not provided, the source gave an error/failure result instead
+ExternalAPI api = ExternalAPI.getInstance();
+try {
+    Map<String, Optional<Boolean>> response = api.testAllSources(playerIp);
+    for (Map.Entry<String, Optional<Boolean>> kvp : response.entrySet()) {
+        // kvp.getKey() is the service name
+        // kvp.getValue() is an optional boolean- if not provided, the source gave an error/failure result instead
+    }
+} catch (APIException ex) {
+    // Handle exception
 }
 ```
 
 Get the most updated result from a specified source
 ```Java
-VPNAPI api = VPNAPI.getInstance();
-Optional<Boolean> result = api.getSourceResult(playerIp, "shodan");
-if (!result.isPresent()) {
+ExternalAPI api = ExternalAPI.getInstance();
+try {
+    if (api.getSourceResult(playerIp, "shodan")) {
+        // VPN or proxy detected
+    }
+} catch (APIException ex) {
     // Error- ran out of credits, too many attempts, etc etc
-    return;
-}
-if (result.get()) {
-    // Do something
-} else {
-    // Do something else
 }
 ```
