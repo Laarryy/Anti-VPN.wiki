@@ -11,9 +11,9 @@ To set Anti-VPN up for a network, drop the jar into the plugins folder and resta
 ### Syncing data between servers
 In order for data to sync, you **must** be using a remote database option (outlined in the [Storage](https://github.com/egg82/AntiVPN/wiki/Installation#Storage) section below) **and/or** a stable Redis.
 
-When using a remote database, any updates will be pushed to other servers via a rudimentary messaging table. This table is refreshed every few seconds on all servers connected to it. While not instant, it does work and it's there in case Redis or RabbitMQ are down or disabled.
+When using a remote database, any updates will be pushed to other servers via a rudimentary messaging table. This table is refreshed every few seconds on all servers connected to it. While not instant, it does work and it's there in case Redis or RabbitMQ is down or disabled.
 
-Redis is used as a cache and messaging service. When it's enabled, Anti-VPN will attempt to lookup via Redis before it uses SQL. Because Redis isn't stable, it's generally not recommended to use it over a remote storage option, however if you absolutely cannot use remote storage Redis might save you. Additionally, the service as used as a cross-server messenger which allows to instantly push updates to other servers.
+Redis is used as a cache and messaging service. When it's enabled, Anti-VPN will attempt to lookup via Redis before it uses SQL. Because Redis isn't stable, it's generally not recommended to use it over a remote storage option, however, if you absolutely cannot use remote storage Redis might save you. Additionally, the service as used as a cross-server messenger which allows to instantly push updates to other servers.
 
 RabbitMQ is used as a messaging service. It is used as a cross-server messenger which allows to instantly push updates to other servers.
 
@@ -22,7 +22,7 @@ Redis and RabbitMQ may be enabled side-by-side with no issues or incompatibility
 ## Storage
 There are multiple ways Anti-VPN can store data, and more are coming soon! The storage type may be changed in the configuration file as outlined [here](https://github.com/egg82/AntiVPN/wiki/Configuration#Storage).
 
-Currently the options are:
+Currently, the options are:
 * Remote
   * MySQL
 * Local
@@ -31,7 +31,7 @@ Currently the options are:
 The current default is `SQLite`.
 
 ## Requirements
-Anti-VPN has just a couple requirements. The *vast* majority of servers will meet these requirements already.
+Anti-VPN has just a couple of requirements. The *vast* majority of servers will meet these requirements already.
 
 **tl;dr**
 * You need Java 8 or greater
@@ -44,7 +44,7 @@ Your server must be running **Java 8** or greater. Almost every host will have u
 Anti-VPN downloads some needed libraries at startup and requires an active internet connection to query the various enabled services for bad IPs.
 
 ## Compatibility
-Some known compatibility issues are outlined below. Generally these won't affect your server since they're fairly edge-case, but it's good to know about them anyway.
+Some known compatibility issues are outlined below. Generally, these won't affect your server since they're fairly edge-case, but it's good to know about them anyway.
 
 ### CraftBukkit & Offline Mode
 If your server is using CraftBukkit and running in Offline or Cracked mode, Anti-VPN (and a number of other plugins, for that matter) will not work. This is due to a [CraftBukkit bug regarding the AsyncPlayerPreLoginEvent](https://hub.spigotmc.org/jira/browse/SPIGOT-3541).
@@ -54,4 +54,4 @@ Your options are:
 * Enable online mode
 
 ### Older Minecraft versions
-Anti-VPN is not developed to run on Minecraft versions less than 1.8. Even then, if you use it on 1.8-1.8.8 it will (harmlessly) complain every time you start the server simply because 1.8 is incredibly outdated, broken, and insecure and there are plugins nowadays that allow you to accept 1.8 players on any server version- so there's no real reason to use it.
+Anti-VPN is not developed to run on Minecraft versions less than 1.8.8. Even then, if you use it on 1.8-1.8.8 it will (harmlessly) complain every time you start the server simply because 1.8 is incredibly outdated, broken, and insecure and there are plugins nowadays that allow you to accept 1.8 players on any server version- so there's no real reason to use it.
