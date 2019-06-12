@@ -10,7 +10,7 @@ The "method" is how the data will be stored. The current storage methods are out
 ```
 The "data" section gives a way to connect to a remote database and defines how the data is organized. You may specify a remote database address, username, password, whether or not to use SSL, and in the case of MongoDB the connection prefix and uri.
 
-You may also specify the database name (which in the case of remote databases will need to be created first) and and table prefix (in case you want to use a "global" database.)
+You may also specify the database name (which in the case of remote databases will need to be created first) and table prefix (in case you want to use a "global" database.)
 ```YAML
   data:
     address: '127.0.0.1:3306'
@@ -24,13 +24,13 @@ You may also specify the database name (which in the case of remote databases wi
       collection-prefix: ''
       connection-uri: ''
 ```
-The "settings" section allows to set the number of connections in the pool and various connection timeout, lifetime, and encoding settings.
+The "settings" section allows setting the number of connections in the pool and various connection timeout, lifetime, and encoding settings.
 
-The "max-pool-size" is the maximum number of connections the plugin will make to a given database. The "min-idle" is the minimum number of connections the plugin will keepalive after non-use. It's generally good practive to keep these two numbers the same.
+The "max-pool-size" is the maximum number of connections the plugin will make to a given database. The "min-idle" is the minimum number of connections the plugin will keepalive after non-use. It's generally good practice to keep these two numbers the same.
 
-The "max-lifetime" is how long a connection will live for before being re-created, and "timeout" is how long the plugin will wait before giving up on a new connection. Generally you won't need to touch these, but if your database setup is different then you may want to have a second look.
+The "max-lifetime" is how long a connection will live for before being re-created, and "timeout" is how long the plugin will wait before giving up on a new connection. Generally, you won't need to touch these, but if your database setup is different then you may want to have a second look.
 
-Similarly, the "properties" section defines what encoding to use and whether not not to use unicode. Generally you won't need to change these, but they're here if you do.
+Similarly, the "properties" section defines what encoding to use and whether or not to use Unicode. Generally, you won't need to change these, but they're here if you do.
 ```YAML
   settings:
     max-pool-size: 2
@@ -82,6 +82,7 @@ The "order" is used in "cascade" mode ([explained below](https://github.com/egg8
   - 'vpnblocker'
   - 'voxprox'
   - 'shodan'
+  - 'ipwarner'
 ```
 The sections below outline various sources for your use. Each section will be slightly different due to the way the services work, but the config does a good job at explaining what each option does. Each source will also have an "enabled" option defining whether or not to actually use the source.
 
@@ -112,7 +113,7 @@ The algorithm determines how the sources for the default kick action are to be u
 
 * When using "consensus" mode the plugin will request a result from every enabled, valid source [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) at the same time. Once every source has returned with a result, it will then check the ratio of "good" results vs "bad" results to determine the validity of an IP (whether or not it's "good" or "bad")
 
-  For example, if you have only iphub and proxycheck enabled, it will send a request to both of the sources. If iphub says the ip is "bad" and proxycheck says "good" the result will be 0.5 or 50%. If both return "bad" the result will be 1.0 or 100%. Similarly, if both return "good" the result will be 0.0 or "0%"
+  For example, if you have only iphub and proxycheck enabled, it will send a request to both of the sources. If iphub says the IP is "bad" and proxycheck says "good" the result will be 0.5 or 50%. If both return "bad" the result will be 1.0 or 100%. Similarly, if both return "good" the result will be 0.0 or "0%"
 
   If a service returns a "failure" result (service is down, ran out of "credits", etc) it will not count towards the final result. For example, if you have only iphub and proxycheck enabled and iphub returns a "failure" then only proxycheck's result will actually be considered.
 ```YAML
@@ -136,7 +137,7 @@ The "ignore" list is a list of IPs to ignore when deciding to check players. Thi
 ## General
 These are some general/misc options that you may or may not want to play with.
 
-The "cacheTime" defines how long IPs and results are kept in memory for. This is useful for preventing many sequential lookups to the database or Redis from a single player constantly re-connecting to the server. Generally the in-memory cache will expire itself, but it's good to keep this time low in case there are any problems with desync or results becoming stale.
+The "cacheTime" defines how long IPs and results are kept in memory for. This is useful for preventing many sequential lookups to the database or Redis from a single player constantly re-connecting to the server. Generally, the in-memory cache will expire itself, but it's good to keep this time low in case there are any problems with desync or results becoming stale.
 ```YAML
 cacheTime: '1minute'
 ```
@@ -144,7 +145,7 @@ Enabling "debug" will tell the plugin to print a LOT more information about its 
 ```YAML
 debug: false
 ```
-The "threads" option tells the plugin how many threads should be used in total when contacting the sources. Generally 4 is a good number, but more threads can mean less time spent waiting for results. Or it can be terrible for performance. Consult a good Java programmer before changing this value.
+The "threads" option tells the plugin how many threads should be used in total when contacting the sources. Generally, 4 is a good number, but more threads can mean less time spent waiting for results. Or it can be terrible for performance. Consult a good Java programmer before changing this value.
 ```YAML
 threads: 4
 ```
