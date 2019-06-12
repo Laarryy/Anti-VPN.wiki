@@ -15,3 +15,4 @@ The **Setup** section will have everything you need to get Anti-VPN running on y
 Free support for the project is available on the appropriate forums.
 * Bukkit: https://www.spigotmc.org/resources/anti-vpn.58291/
 * Bungee: https://www.spigotmc.org/threads/anti-vpn-bungee.328683/
+* Velocity: https://forums.velocitypowered.com/t/anti-vpn-get-the-best-save-money-on-overpriced-plugins-and-block-vpn-users/207
