@@ -54,4 +54,4 @@ Your options are:
 * Enable online mode
 
 ### Older Minecraft versions
-Anti-VPN is not developed to run on Minecraft versions less than 1.8.8. Even then, if you use it on 1.8-1.8.8 it will (harmlessly) complain every time you start the server simply because 1.8 is incredibly outdated, broken, and insecure and there are plugins nowadays that allow you to accept 1.8 players on any server version- so there's no real reason to use it.
+Anti-VPN is not developed to run on Minecraft versions less than 1.8.8. Even then, if you use it on 1.8.8 it will (harmlessly) complain every time you start the server simply because 1.8 is incredibly outdated, broken, and insecure and there are plugins nowadays that allow you to accept 1.8 players on any server version- so there's no real reason to use it.
