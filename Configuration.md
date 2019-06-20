@@ -107,7 +107,7 @@ When the "command" is set the plugin will run the command specified as the conso
 
 If both are set, the command will always run **before** the player is kicked.
 
-If you set "kick-message" to an empty value 2FA+ won't kick players. Similarly, if you set the "command" to an empty string the system won't run any command.
+If you set "kick-message" to an empty value AntiVPN won't kick players. Similarly, if you set the "command" to an empty string the system won't run any command.
 
 ```YAML
   kick-message: '&cPlease disconnect from your proxy or VPN before re-joining!'
