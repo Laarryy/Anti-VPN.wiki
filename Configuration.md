@@ -94,17 +94,26 @@ You'll also notice that each source section has a header with some numbers. Thes
     Z: 1
 ```
 
-## Kick
+## Action
 This section defines whether or not the plugin will take automatic action on players using VPNs or proxies, and how it will do so.
 
 ```YAML
-kick:
+action:
 ```
-If enabled, the plugin will automatically kick players found using a VPN or proxy with the message provided.
+
+When the "kick-message" is set the plugin will kick the player with the defined message.
+
+When the "command" is set the plugin will run the command specified as the console user. You may use "%player%" in place of the player's real name, and "%uuid%" in place of the player's UUID when creating the command to be run.
+
+If both are set, the command will always run **before** the player is kicked.
+
+If you set "kick-message" to an empty value 2FA+ won't kick players. Similarly, if you set the "command" to an empty string the system won't run any command.
+
 ```YAML
-  enabled: true
-  message: '&cPlease disconnect from your proxy or VPN before re-joining!'
+  kick-message: '&cPlease disconnect from your proxy or VPN before re-joining!'
+  command: ''
 ```
+
 The algorithm determines how the sources for the default kick action are to be used. The options are "cascade" or "consensus".
 
 * When using "cascade" mode, the plugin will run through all the enabled, valid sources [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) one by one and check each as it goes. Once a result is found, it uses that result to determine the validity of an IP (whether or not it's "good" or "bad")
