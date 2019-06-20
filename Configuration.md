@@ -72,7 +72,7 @@ The "cacheTime" defines how long to keep IP results for before forcibly fetching
 ```YAML
   cacheTime: '6hours'
 ```
-The "order" is used in "cascade" mode ([explained below](https://github.com/egg82/AntiVPN/wiki/Configuration#Kick)). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
+The "order" is used in "cascade" mode ([explained below](https://github.com/egg82/AntiVPN/wiki/Configuration#Action)). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
 ```YAML
   order:
   - 'iphub'
@@ -114,7 +114,7 @@ If you set "kick-message" to an empty value 2FA+ won't kick players. Similarly, 
   command: ''
 ```
 
-The algorithm determines how the sources for the default kick action are to be used. The options are "cascade" or "consensus".
+The algorithm determines how the sources for the default action are to be used. The options are "cascade" or "consensus".
 
 * When using "cascade" mode, the plugin will run through all the enabled, valid sources [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) one by one and check each as it goes. Once a result is found, it uses that result to determine the validity of an IP (whether or not it's "good" or "bad")
 
@@ -131,7 +131,7 @@ The algorithm determines how the sources for the default kick action are to be u
 ```
 The "min-consensus" is used with "consensus" mode above. If the returned result is greater than or equal to this number, the IP is considered to be "bad" and the default action is taken against the player.
 
-For example, if the min-consensus is set to 0.6 then at least 60% of the sources must agree that the IP is "bad" before kicking the player.
+For example, if the min-consensus is set to 0.6 then at least 60% of the sources must agree that the IP is "bad" before taking action on the player.
 ```YAML
     min-consensus: 0.6
 ```
