@@ -16,7 +16,7 @@ Contents
   * [Storage](https://github.com/egg82/AntiVPN/wiki/Configuration#Storage)
   * [Redis/RabbitMQ](https://github.com/egg82/AntiVPN/wiki/Configuration#RedisRabbitMQ)
   * [Sources](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources)
-  * [Kick](https://github.com/egg82/AntiVPN/wiki/Configuration#Kick)
+  * [Action](https://github.com/egg82/AntiVPN/wiki/Configuration#Action)
   * [General](https://github.com/egg82/AntiVPN/wiki/Configuration#General)
 * Commands
 * Permissions
