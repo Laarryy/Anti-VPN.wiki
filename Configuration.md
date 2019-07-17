@@ -77,10 +77,11 @@ The "order" is used in "cascade" mode ([explained below](https://github.com/egg8
   order:
   - 'iphub'
   - 'proxycheck'
+  - 'iphunter'
   - 'getipintel'
   - 'ipqualityscore'
   - 'vpnblocker'
-  - 'voxprox'
+  - 'teoh'
   - 'shodan'
   - 'ipwarner'
 ```
