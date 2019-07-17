@@ -1,7 +1,24 @@
 ## Sources
+#### Anti-VPN is kicking players wrongly / API gives bad results
+
+If you find that Anti-VPN is providing invalid results, then you can check what is going on and why by using `/avpn test <ip>` and `/avpn check <ip>`
+
+Running `/avpn test <ip>` on a "bad" IP will tell you a lot about how the plugin is getting the result. `/avpn check <ip>` will tell you what the final result actually is.
+
+Remember that in **cascade** mode (the default mode), the plugin will go through each enabled source one-by-one and select **the first valid result** it gets. In **consensus** mode, the plugin will query **every** source it has available at once and return a final result based on the given responses from each source.
+
+The scenarios are as follows:
+* You are using "cascade" mode and the first result being given to Anti-VPN is "bad" (most likely)
+* You are using "consensus" mode and most sources agree that a particular IP is "bad"
+
+In any case, you can fix the issue by [disabling the source or switching to "consensus" mode in the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources). You may also whitelist the player by giving them the permission node "avpn.bypass" (recommended) or whitelist the IP by adding it to the "ignore" section of the configuration file (**NOT** recommended)
+
+**tl;dr Most likely you are using "cascade" mode and your primary source is returning bad results. [Modify the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) and either switch to "consensus" mode or disable any sources giving "bad" results.**
+
+**You may also whitelist the player by giving them the permission node "avpn.bypass" (recommended) or whitelist the IP by adding it to the "ignore" section of the configuration file (NOT recommended)**
 
 ## Errors
-`Cascade had no valid/usable sources.` or `Consensus had no valid/usable sources.`
+#### `Cascade had no valid/usable sources.` or `Consensus had no valid/usable sources.`
 
 This means one of several things:
 * You've run out of "credits" with each source you have enabled (most likely)
