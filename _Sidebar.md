@@ -20,9 +20,9 @@ Contents
   * [General](https://github.com/egg82/AntiVPN/wiki/Configuration#General)
 * Commands
 * Permissions
-* FAQ
-  * Sources
-  * Errors
+* [FAQ](https://github.com/egg82/AntiVPN/wiki/FAQ)
+  * [Sources](https://github.com/egg82/AntiVPN/wiki/FAQ#Sources)
+  * [Errors](https://github.com/egg82/AntiVPN/wiki/FAQ#Errors)
 
 ### Features
 * Plugin Support
