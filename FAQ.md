@@ -11,7 +11,7 @@ When a player joins your server, Anti-VPN takes the location that they've given 
 
 Sometimes, if you have lots of players join your server, the sources get a little upset and start saying "you can't ask about any more locations from us today. You'll have to come back tomorrow." In these cases, Anti-VPN either asks another source, or if it has run out of sources to ask, will throw an error in the console. More about that [here](https://github.com/egg82/AntiVPN/wiki/FAQ#cascade-had-no-validusable-sources-or-consensus-had-no-validusable-sources).
 
-To prevent sources form getting upset quite as often, Anti-VPN performs some more magic. Sometimes a player joins frequently from the same location, or multiple players join from the same location. In these cases, Anti-VPN remembers that it's recently asked about their location and simply provides the same "good" or "bad" result it got before, without even asking the source again. This makes sources very happy and they, in turn, let Anti-VPN ask more questions about more locations before they start saying "you can't ask about any more locations today." This process is called "caching".
+To prevent sources form getting upset quite as often, Anti-VPN performs some more magic. Sometimes a player joins frequently from the same location, or multiple players join from the same location. In these cases, Anti-VPN remembers that it's recently asked about their location and simply comes back with the same "good" or "bad" result it got before, without even asking the source. This makes sources very happy and they, in turn, let Anti-VPN ask about more locations before they start saying "you can't ask about any more locations today." This process is called "caching".
 
 ---
 
