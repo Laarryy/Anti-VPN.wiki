@@ -7,7 +7,7 @@ Anti-VPN attempts to fix this by ensuring that when a player logs in, it is from
 
 **Be aware that not every player that changes their location in this way is bad or evil. Some do it for legitimate reasons, and Anti-VPN provides several ways to "whitelist" them so it doesn't force them to use their real location. More information on "whitelisting" [here](https://github.com/egg82/AntiVPN/wiki/FAQ#anti-vpn-is-kicking-players-wrongly--api-gives-bad-results).**
 
-When a player joins your server, Anti-VPN takes the location that they've given and sends it to these "sources". The sources then do some magic with the location and send Anti-VPN back "good" or "bad". Anti-VPN takes this result and does some more magic with it before saying definitively "this location is good" or "this location is bad".
+When a player joins your server, Anti-VPN takes the location that they've given and sends it to these "sources". The sources then do some magic with the location and tell Anti-VPN the location is either "good", or "bad". Anti-VPN takes this new information and does some more magic with it before ultimately deciding itself that "this location is good" or "this location is bad".
 
 Sometimes, if you have lots of players join your server, the sources get a little upset and start saying "you can't ask about any more locations from us today. You'll have to come back tomorrow." In these cases, Anti-VPN either asks another source, or if it has run out of sources to ask, will throw an error in the console. More about that [here](https://github.com/egg82/AntiVPN/wiki/FAQ#cascade-had-no-validusable-sources-or-consensus-had-no-validusable-sources).
 
