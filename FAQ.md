@@ -1,4 +1,28 @@
 ## Sources
+Anti-VPN calls its API services "sources". When it checks an IP, it goes out to one of many (or several) websites/services to check the validity of the IP. The website/service processes the request and returns a result. Anti-VPN takes this result, does some calculations (depending on config), and returns it. It then caches this result for some time so a similar request won't need to use up your credits with said service(s). The flow looks like this:
+
+```
+IP request --> Anti-VPN --> Check cache
+                                 |
+                                 v
+                             Is cached?
+                             |        |
+                             v        v
+                           Yes        No
+                           |           |
+                           v           v
+             Get cached result       Fetch from source(s)
+                   |                         |
+                   v                         v
+Return result <-----             Calculate result (if needed)
+                   ^                         |
+                   |                         v
+                   |                    Cache result
+                   |                         |
+                   |                         v
+                   ---------------------------
+```
+
 #### Anti-VPN is kicking players wrongly / API gives bad results
 
 If you find that Anti-VPN is providing invalid results, then you can check what is going on and why by using `/avpn test <ip>` and `/avpn check <ip>`
