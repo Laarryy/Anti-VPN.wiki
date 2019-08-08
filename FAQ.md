@@ -23,6 +23,10 @@ Return result <-----             Calculate result (if needed)
                    ---------------------------
 ```
 
+The "sources" are defined in the config, and so is the method of calculation. You can find more information on the config [here](https://github.com/egg82/AntiVPN/wiki/Configuration).
+
+---
+
 #### Anti-VPN is kicking players wrongly / API gives bad results
 
 If you find that Anti-VPN is providing invalid results, then you can check what is going on and why by using `/avpn test <ip>` and `/avpn check <ip>`
