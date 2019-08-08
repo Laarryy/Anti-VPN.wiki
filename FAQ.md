@@ -1,4 +1,16 @@
 ## Sources
+#### ELI5:
+
+A bad/evil player can easily change their location so your server can't see who they really are. When those players do this, it won't matter if you ban or punish them because they can just change their location again and join back in. When a bad/evil player does this, your server will (quite reasonably) assume they are an entirely new player and happily let them join.
+
+Anti-VPN attempts to fix this by ensuring that when a player logs in, it is from their real location. It does this through what it calls "sources". Changing locations is an art of black magic, and detecting someone who's changed their location is even blacker magic. Sources sometimes make mistakes. Anti-VPN attempts to correct those mistakes and only provides sources that work well, but it's not perfect. See [this](https://github.com/egg82/AntiVPN/wiki/FAQ#anti-vpn-is-kicking-players-wrongly--api-gives-bad-results) for more information on how it makes these mistakes and how to fix them.
+
+**Be aware that not every player that changes their location in this way is bad or evil. Some do it for legitimate reasons, and Anti-VPN provides several ways to "whitelist" them so it doesn't force them to use their real location. More information on "whitelisting" [here](https://github.com/egg82/AntiVPN/wiki/FAQ#anti-vpn-is-kicking-players-wrongly--api-gives-bad-results).**
+
+---
+
+#### In-depth
+
 Anti-VPN calls its API services "sources". When it checks an IP, it goes out to one of many (or several) websites/services to check the validity of the IP. The website/service processes the request and returns a result. Anti-VPN takes this result, does some calculations (depending on config), and returns it. It then caches this result for some time so a similar request won't need to use up your credits with said service(s). The flow looks like this:
 
 ```
