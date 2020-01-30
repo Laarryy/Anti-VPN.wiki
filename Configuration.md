@@ -1,46 +1,40 @@
 ## Storage
-The "storage" section is how Anti-VPN stores long-term data. Let's break the section down.
+The `storage` section is how Anti-VPN stores long-term data. Let's break the section down.
 
 ```YAML
 storage:
 ```
-The "method" is how the data will be stored. The current storage methods are outlined [here](https://github.com/egg82/AntiVPN/wiki/Installation#storage).
+The `engines` section shows various storage engines and their related settings. Each engine's `enabled` must be set to `true` in order for that engine to be picked up in the plugin.
+The `connection` section will allow you to configure how the plugin connects to the storage engine. Things like table or key prefixes, connection properties, and login information can be set here.
 ```YAML
-  method: 'sqlite'
+    mysql:
+      enabled: false
+      connection:
+        address: '127.0.0.1:3306'
+        database: 'anti_vpn'
+        prefix: 'avpn_'
+        username: ''
+        password: ''
+        options: 'useSSL=false&useUnicode=true&characterEncoding=utf8'
 ```
-The "data" section gives a way to connect to a remote database and defines how the data is organized. You may specify a remote database address, username, password, whether or not to use SSL, and in the case of MongoDB the connection prefix and uri.
+The `settings` section allows setting the number of connections in the pool and various connection timeout, and lifetime settings.
 
-You may also specify the database name (which in the case of remote databases will need to be created first) and table prefix (in case you want to use a "global" database.)
-```YAML
-  data:
-    address: '127.0.0.1:3306'
-    database: 'avpn'
-    prefix: 'antivpn_'
-    username: ''
-    password: ''
-    ssl: false
+The `max-pool-size` is the maximum number of connections the plugin will make to a given database. The "min-idle" is the minimum number of connections the plugin will keepalive after non-use. It's generally good practice to keep these two numbers the same.
 
-    mongodb:
-      collection-prefix: ''
-      connection-uri: ''
-```
-The "settings" section allows setting the number of connections in the pool and various connection timeout, lifetime, and encoding settings.
-
-The "max-pool-size" is the maximum number of connections the plugin will make to a given database. The "min-idle" is the minimum number of connections the plugin will keepalive after non-use. It's generally good practice to keep these two numbers the same.
-
-The "max-lifetime" is how long a connection will live for before being re-created, and "timeout" is how long the plugin will wait before giving up on a new connection. Generally, you won't need to touch these, but if your database setup is different then you may want to have a second look.
-
-Similarly, the "properties" section defines what encoding to use and whether or not to use Unicode. Generally, you won't need to change these, but they're here if you do.
+The `max-lifetime` is how long a connection will live for before being re-created, and `timeout` is how long the plugin will wait before giving up on a new connection. Generally, you won't need to touch these, but if your database setup is different then you may want to have a second look.
 ```YAML
   settings:
-    max-pool-size: 2
-    min-idle: 2
+    max-pool-size: 4
+    min-idle: 4
     max-lifetime: 1800000 # 30 minutes
     timeout: 5000 # 5 seconds
-
-    properties:
-      unicode: true
-      encoding: 'utf8'
+```
+The `order` section tells the plugin in what order you'd like the storage engines to be used. In the default config (below), MySQL will be tried first, then Redis, then SQLite. If any of the engines are disabled or cannot function properly, the next in line will be used.
+```YAML
+  order:
+    - 'mysql'
+    - 'redis'
+    - 'sqlite'
 ```
 
 ## Redis/RabbitMQ
