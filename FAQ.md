@@ -3,24 +3,24 @@
 
 A bad/evil player can easily change their location so your server can't see who they really are. When those players do this, it won't matter if you ban or punish them because they can just change their location again and join back in. When a bad/evil player does this, your server will (quite reasonably) assume they are an entirely new player and happily let them join.
 
-Anti-VPN attempts to fix this by ensuring that when a player logs in, it is from their real location. It does this through what it calls "sources". Changing locations is an art of black magic, and detecting someone who's changed their location is even blacker magic. Sources sometimes make mistakes. Anti-VPN attempts to correct those mistakes and only provides sources that work well, but it's not perfect. See [this](https://github.com/egg82/AntiVPN/wiki/FAQ#anti-vpn-is-kicking-players-wrongly--api-gives-bad-results) for more information on how it makes these mistakes and how to fix them.
+AntiVPN attempts to fix this by ensuring that when a player logs in, it is from their real location. It does this through what it calls "sources". Changing locations is an art of black magic, and detecting someone who's changed their location is even blacker magic. Sources sometimes make mistakes. AntiVPN attempts to correct those mistakes and only provides sources that work well, but it's not perfect. See [this](https://github.com/egg82/AntiVPN/wiki/FAQ#antivpn-is-kicking-players-wrongly--api-gives-bad-results) for more information on how it makes these mistakes and how to fix them.
 
-**Be aware that not every player that changes their location in this way is bad or evil. Some do it for legitimate reasons, and Anti-VPN provides several ways to "whitelist" them so it doesn't force them to use their real location. More information on "whitelisting" [here](https://github.com/egg82/AntiVPN/wiki/FAQ#anti-vpn-is-kicking-players-wrongly--api-gives-bad-results).**
+**Be aware that not every player that changes their location in this way is bad or evil. Some do it for legitimate reasons, and AntiVPN provides several ways to "whitelist" them so it doesn't force them to use their real location. More information on "whitelisting" [here](https://github.com/egg82/AntiVPN/wiki/FAQ#antivpn-is-kicking-players-wrongly--api-gives-bad-results).**
 
-When a player joins your server, Anti-VPN takes the location that they've given and asks these "sources" about it. The sources then do some magic with the player's location and tell Anti-VPN the location is either "good", or "bad". Anti-VPN takes this and does some more magic with it before ultimately deciding itself that "this location is good" or "this location is bad".
+When a player joins your server, AntiVPN takes the location that they've given and asks these "sources" about it. The sources then do some magic with the player's location and tell AntiVPN the location is either "good", or "bad". AntiVPN takes this and does some more magic with it before ultimately deciding itself that "this location is good" or "this location is bad".
 
-Sometimes, if you have lots of players join your server, the sources get a little upset and start saying "you can't ask about any more locations from us today. You'll have to come back tomorrow." In these cases, Anti-VPN either asks another source, or if it has run out of sources to ask, will throw an error in the console. More about that [here](https://github.com/egg82/AntiVPN/wiki/FAQ#cascade-had-no-validusable-sources-or-consensus-had-no-validusable-sources).
+Sometimes, if you have lots of players join your server, the sources get a little upset and start saying "you can't ask about any more locations from us today. You'll have to come back tomorrow." In these cases, AntiVPN either asks another source, or if it has run out of sources to ask, will throw an error in the console. More about that [here](https://github.com/egg82/AntiVPN/wiki/FAQ#cascade-had-no-validusable-sources-or-consensus-had-no-validusable-sources).
 
-To prevent sources form getting upset quite as often, Anti-VPN performs some more magic. Sometimes a player joins frequently from the same location, or multiple players join from the same location. In these cases, Anti-VPN remembers that it's recently asked about their location and simply comes back with the same "good" or "bad" result it got before, without even asking the source. This makes sources very happy and they, in turn, let Anti-VPN ask about more locations before they start saying "you can't ask about any more locations today." This process is called "caching".
+To prevent sources form getting upset quite as often, AntiVPN performs some more magic. Sometimes a player joins frequently from the same location, or multiple players join from the same location. In these cases, AntiVPN remembers that it's recently asked about their location and simply comes back with the same "good" or "bad" result it got before, without even asking the source. This makes sources very happy and they, in turn, let AntiVPN ask about more locations before they start saying "you can't ask about any more locations today." This process is called "caching".
 
 ---
 
 #### In-depth
 
-Anti-VPN calls its API services "sources". When it checks an IP, it goes out to one of many (or several) websites/services to check the validity of the IP. The website/service processes the request and returns a result. Anti-VPN takes this result, does some calculations (depending on config), and returns it. It then caches this result for some time so a similar request won't need to use up your credits with said service(s). The flow looks like this:
+AntiVPN calls its API services "sources". When it checks an IP, it goes out to one of many (or several) websites/services to check the validity of the IP. The website/service processes the request and returns a result. AntiVPN takes this result, does some calculations (depending on config), and returns it. It then caches this result for some time so a similar request won't need to use up your credits with said service(s). The flow looks like this:
 
 ```
-IP request --> Anti-VPN --> Check cache
+IP request --> AntiVPN --> Check cache
                                  |
                                  v
                              Is cached?
@@ -45,16 +45,16 @@ The "sources" are defined in the config, and so is the method of calculation. Yo
 
 ---
 
-#### Anti-VPN is kicking players wrongly / API gives bad results
+#### AntiVPN is kicking players wrongly / API gives bad results
 
-If you find that Anti-VPN is providing invalid results, then you can check what is going on and why by using `/avpn test <ip>` and `/avpn check <ip>`
+If you find that AntiVPN is providing invalid results, then you can check what is going on and why by using `/avpn test <ip>` and `/avpn check <ip>`
 
 Running `/avpn test <ip>` on a "bad" IP will tell you a lot about how the plugin is getting the result. `/avpn check <ip>` will tell you what the final result actually is.
 
 Remember that in **`cascade`** mode (the default mode), the plugin will go through each enabled source one-by-one and select **the first valid result** it gets. In **`consensus`** mode, the plugin will query **every** source it has available at once and return a final result based on the given responses from each source.
 
 The scenarios are as follows:
-* You are using `cascade` mode and the first result being given to Anti-VPN is "bad" (most likely)
+* You are using `cascade` mode and the first result being given to AntiVPN is "bad" (most likely)
 * You are using `consensus` mode and most sources agree that a particular IP is "bad"
 
 In any case, you can fix the issue by [disabling the source or switching to `consensus` mode in the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources). You may also whitelist the player by giving them the permission node "avpn.bypass" (recommended) or whitelist the IP by adding it to the `ignore` section of the configuration file (**NOT** recommended)
