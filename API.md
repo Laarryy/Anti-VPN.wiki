@@ -21,8 +21,8 @@ API methods
 ```Java
 Map<String, Optional<Boolean>> testAllSources(String ip) throws APIException; // WARNING: Does not cache results
 boolean getSourceResult(String ip, String sourceName) throws APIException; // WARNING: Does not cache results
-boolean cascade(String ip, [boolean expensive]) throws APIException;
-double consensus(String ip, [boolean expensive]) throws APIException;
+boolean cascade(String ip) throws APIException;
+double consensus(String ip) throws APIException;
 boolean isMCLeaks(UUID playerID) throws APIException;
 ```
 
