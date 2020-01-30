@@ -43,7 +43,7 @@ The `messaging` section allows you to connect to an existing messaging engine so
 messaging:
 ```
 The `engines` section shows various storage engines and their related settings. Each engine's `enabled` must be set to `true` in order for that engine to be picked up in the plugin.
-The `connection` section will allow you to configure how the plugin connects to the messaging engine. Things like virtualhost or key prefixes, connection properties, and login information can be set here.
+The `connection` section will allow you to configure how the plugin connects to the messaging engine. Things like virtual-host or key prefixes, connection properties, and login information can be set here.
 ```YAML
     rabbitmq:
       enabled: false
@@ -78,9 +78,9 @@ Sources are how the plugin determines whether or not an IP is "bad"- sadly, the 
 ```YAML
 sources:
 ```
-The `cacheTime` defines how long to keep IP results for before forcibly fetching new results from sources. As the internet changes frequently, keeping these values for too long may give you bad results. However, not keeping these values for long enough will force the plugin to continually fetch new results and will run you out of source credits (or make the sources very angry with you) very quickly.
+The `cache-time` defines how long to keep IP results for before forcibly fetching new results from sources. As the internet changes frequently, keeping these values for too long may give you bad results. However, not keeping these values for long enough will force the plugin to continually fetch new results and will run you out of source credits (or make the sources very angry with you) very quickly.
 ```YAML
-  cacheTime: '6hours'
+  cache-time: '6hours'
 ```
 The `order` is used in `cascade` mode ([explained below](https://github.com/egg82/AntiVPN/wiki/Configuration#Action)). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
 ```YAML
@@ -112,9 +112,9 @@ Since the plugin now has the ability to block and/or detect MCLeaks accounts, th
 ```YAML
 mcleaks:
 ```
-The `cacheTime` defines how long to keep MCLeaks results for before forcibly fetching new results from the API. As Minecraft can change fairly frequently and accounts are lost and recovered, keeping these values for too long may give you bad results. However, not keeping these values for long enough will force the plugin to continually fetch new results and will run you out of credits very quickly.
+The `cache-time` defines how long to keep MCLeaks results for before forcibly fetching new results from the API. As Minecraft can change fairly frequently and accounts are lost and recovered, keeping these values for too long may give you bad results. However, not keeping these values for long enough will force the plugin to continually fetch new results and will run you out of credits very quickly.
 ```YAML
-  cacheTime: '1day'
+  cache-time: '1day'
 ```
 
 ## Action
@@ -162,6 +162,24 @@ The `ignore` list is a list of IPs and/or IP ranges to ignore when deciding to c
   ignore:
   - '127.0.0.0/8'
   - '::1/128'
+```
+
+## Connection
+These connection settings define how connections to the outside world are used. Specifically, this refers to APIs used by the plugin to detect VPNs and MCLeaks players.
+```YAML
+connection:
+```
+The `cache-time` defines how long to keep results in-memory. Since it's time-consuming to continually fetch data from storage, caching recent results in the server's memory can be a lot faster. This also prevents certain kinds of denial-of-service attacks that would otherwise prevent your server or storage engine from doing its job properly.
+```YAML
+  cache-time: '1minute'
+```
+The `threads` option defines how many simultaneous connections can be used with API queries. The default is a good starting point, but you may want to increase it if you find you have many players logging in at once, or are using `consensus` mode.
+```YAML
+  threads: 4
+```
+The `timeout` here determines how long each thread will try to connect to an API before giving up and erroring out. You want this fairly low so you're not trying to hang on to a connection that just won't work, but high enough that you don't try to disconnect before the service responds. Some services can be a bit slow on bad days.
+```YAML
+  timeout: 5000 # 5 seconds
 ```
 
 ## General
