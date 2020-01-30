@@ -1,5 +1,5 @@
 ## Storage
-The `storage` section is how AntiVPN stores long-term data. Let's break the section down.
+The `storage` section is how Anti-VPN stores long-term data. Let's break the section down.
 
 ```YAML
 storage:
@@ -129,7 +129,7 @@ When `commands` is set the plugin will run the commands specified as the console
 
 If both are set, the commands will always run **before** the player is kicked.
 
-If you set `kick-message` to an empty value AntiVPN won't kick players. Similarly, if you set `commands` to an empty list the system won't run any command.
+If you set `kick-message` to an empty value Anti-VPN won't kick players. Similarly, if you set `commands` to an empty list the system won't run any command.
 ```YAML
   vpn:
     kick-message: '&cPlease disconnect from your proxy or VPN before re-joining!'
