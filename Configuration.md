@@ -1,5 +1,5 @@
 ## Storage
-The `storage` section is how Anti-VPN stores long-term data. Let's break the section down.
+The `storage` section is how AntiVPN stores long-term data. Let's break the section down.
 
 ```YAML
 storage:
