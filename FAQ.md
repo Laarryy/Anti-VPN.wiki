@@ -57,7 +57,7 @@ The scenarios are as follows:
 * You are using `cascade` mode and the first result being given to AntiVPN is "bad" (most likely)
 * You are using `consensus` mode and most sources agree that a particular IP is "bad"
 
-In any case, you can fix the issue by [disabling the source or switching to `consensus` mode in the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources). You may also whitelist the player by giving them the permission node "avpn.bypass" (recommended) or whitelist the IP by adding it to the `ignore` section of the configuration file (**NOT** recommended)
+In any case, you can fix the issue by [disabling the source or switching to `consensus` mode in the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources). You may also whitelist the player by giving them the permission node `avpn.bypass` (recommended) or whitelist the IP by adding it to the `ignore` section of the configuration file (**NOT** recommended)
 
 **tl;dr Most likely you are using `cascade` mode and your primary source is returning bad results. [Modify the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) and either switch to `consensus` mode or disable any sources giving "bad" results.**
 
