@@ -185,17 +185,13 @@ The `timeout` here determines how long each thread will try to connect to an API
 ## General
 These are some general/misc options that you may or may not want to play with.
 
-The "cacheTime" defines how long IPs and results are kept in memory for. This is useful for preventing many sequential lookups to the database or Redis from a single player constantly re-connecting to the server. Generally, the in-memory cache will expire itself, but it's good to keep this time low in case there are any problems with desync or results becoming stale.
-```YAML
-cacheTime: '1minute'
-```
 Enabling "debug" will tell the plugin to print a LOT more information about its actions to the console. This is very useful when debugging the plugin or trying to figure out why you're getting a particular result from a particular player.
 ```YAML
 debug: false
 ```
-The "threads" option tells the plugin how many threads should be used in total when contacting the sources. Generally, 4 is a good number, but more threads can mean less time spent waiting for results. Or it can be terrible for performance. Consult a good Java programmer before changing this value.
+The `lang` value represents the default language of your server. Once **restarted** (not reloaded), the console output will use the new language you specify. Once **reloaded** (or restarted), the server's default language will become this. Any players that are using languages not known by the plugin will default to this language.
 ```YAML
-threads: 4
+lang: 'en'
 ```
 This section defines whether or not the plugin will send usage and error stats to the author. Usage stats are provided to [bstats](https://bstats.org/) and error reports are sent to [GameAnalytics](https://gameanalytics.com/).
 ```YAML
@@ -203,7 +199,7 @@ stats:
   usage: true
   errors: true
 ```
-This section defines whether or not the plugin checks for updates, and whether or not players with the "avpn.admin" permission node are notified of updates on login.
+This section defines whether or not the plugin checks for updates, and whether or not players with the `avpn.admin` permission node are notified of updates on login.
 ```YAML
 update:
   check: true
