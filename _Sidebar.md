@@ -1,7 +1,7 @@
 Contents
 ---
 * [Home](https://github.com/egg82/AntiVPN/wiki)
-* Why AntiVPN?
+* Why Anti-VPN?
 
 ### Setup
 * [Installation](https://github.com/egg82/AntiVPN/wiki/Installation)
