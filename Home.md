@@ -1,12 +1,12 @@
 ![](https://www.spigotmc.org/attachments/antivpn-png.352309/)
 
-Welcome to the AntiVPN wiki! You will find installation instructions, documentation, and examples on command and API usage.
+Welcome to the Anti-VPN wiki! You will find installation instructions, documentation, and examples on command and API usage.
 
 ---
 
 ### Setting Up
 
-The **Setup** section will have everything you need to get AntiVPN running on your server or network. It's recommended to read through the entire section, but you should just be able to pick some subsections that might seem useful.
+The **Setup** section will have everything you need to get Anti-VPN running on your server or network. It's recommended to read through the entire section, but you should just be able to pick some subsections that might seem useful.
 
 ---
 
