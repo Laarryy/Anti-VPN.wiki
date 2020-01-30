@@ -17,6 +17,7 @@ Contents
   * [Messaging](https://github.com/egg82/AntiVPN/wiki/Configuration#Messaging)
   * [Sources](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources)
   * [MCLeaks](https://github.com/egg82/AntiVPN/wiki/Configuration#MCLeaks)
+  * [Connection](https://github.com/egg82/AntiVPN/wiki/Configuration#Connection)
   * [Action](https://github.com/egg82/AntiVPN/wiki/Configuration#Action)
   * [General](https://github.com/egg82/AntiVPN/wiki/Configuration#General)
 * Commands
