@@ -118,52 +118,50 @@ The `cacheTime` defines how long to keep MCLeaks results for before forcibly fet
 ```
 
 ## Action
-This section defines whether or not the plugin will take automatic action on players using VPNs or proxies, and how it will do so.
-
+This section defines whether or not the plugin will take automatic action on players using VPNs/proxies or MCLeaks accounts, and how it will do so.
 ```YAML
 action:
 ```
+Both the `vpn` and `mcleaks` sections are similar in regards to actions being taken on the player if found using a VPN or MCLeaks account respectively.
+When `kick-message` is set the plugin will kick the player with the defined message.
 
-When the "kick-message" is set the plugin will kick the player with the defined message.
+When `commands` is set the plugin will run the commands specified as the console user. You may use "%player%" in place of the player's real name, and "%uuid%" in place of the player's UUID when creating the command to be run.
 
-When the "command" is set the plugin will run the command specified as the console user. You may use "%player%" in place of the player's real name, and "%uuid%" in place of the player's UUID when creating the command to be run.
+If both are set, the commands will always run **before** the player is kicked.
 
-If both are set, the command will always run **before** the player is kicked.
-
-If you set "kick-message" to an empty value AntiVPN won't kick players. Similarly, if you set the "command" to an empty string the system won't run any command.
-
+If you set `kick-message` to an empty value AntiVPN won't kick players. Similarly, if you set `commands` to an empty list the system won't run any command.
 ```YAML
-  kick-message: '&cPlease disconnect from your proxy or VPN before re-joining!'
-  command: ''
+  vpn:
+    kick-message: '&cPlease disconnect from your proxy or VPN before re-joining!'
+    commands:
+      - ''
 ```
+The algorithm determines how the sources for the default action are to be used. The options are `cascade` or `consensus`.
 
-The algorithm determines how the sources for the default action are to be used. The options are "cascade" or "consensus".
-
-* When using "cascade" mode, the plugin will run through all the enabled, valid sources [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) one by one and check each as it goes. Once a result is found, it uses that result to determine the validity of an IP (whether or not it's "good" or "bad")
+* When using `cascade` mode, the plugin will run through all the enabled, valid sources [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) one by one and check each as it goes. Once a result is found, it uses that result to determine the validity of an IP (whether or not it's "good" or "bad")
 
   For example, if you have the default order (iphub, proxycheck, getipintel, etc) it will first check iphub. If iphub returns a "failure" result (service is down, ran out of "credits", etc) it will then check proxycheck. It will continue down this list until a source finally responds with a valid result, telling the plugin whether or not the given IP is "good " or "bad".
 
-* When using "consensus" mode the plugin will request a result from every enabled, valid source [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) at the same time. Once every source has returned with a result, it will then check the ratio of "good" results vs "bad" results to determine the validity of an IP (whether or not it's "good" or "bad")
+* When using `consensus` mode the plugin will request a result from every enabled, valid source [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) at the same time. Once every source has returned with a result, it will then check the ratio of "good" results vs "bad" results to determine the validity of an IP (whether or not it's "good" or "bad")
 
   For example, if you have only iphub and proxycheck enabled, it will send a request to both of the sources. If iphub says the IP is "bad" and proxycheck says "good" the result will be 0.5 or 50%. If both return "bad" the result will be 1.0 or 100%. Similarly, if both return "good" the result will be 0.0 or "0%"
 
   If a service returns a "failure" result (service is down, ran out of "credits", etc) it will not count towards the final result. For example, if you have only iphub and proxycheck enabled and iphub returns a "failure" then only proxycheck's result will actually be considered.
 ```YAML
-  algorithm:
-    method: 'cascade'
+    algorithm:
+      method: 'cascade'
 ```
-The "min-consensus" is used with "consensus" mode above. If the returned result is greater than or equal to this number, the IP is considered to be "bad" and the default action is taken against the player.
+The `min-consensus` is used with the `consensus` mode above. If the returned result is greater than or equal to this number, the IP is considered to be "bad" and the default action is taken against the player.
 
 For example, if the min-consensus is set to 0.6 then at least 60% of the sources must agree that the IP is "bad" before taking action on the player.
 ```YAML
-    min-consensus: 0.6
+      min-consensus: 0.6
 ```
-The "ignore" list is a list of IPs to ignore when deciding to check players. This will skip checking for any player that connects from any IP defined here.
+The `ignore` list is a list of IPs and/or IP ranges to ignore when deciding to check players. This will skip checking for any player that connects from any IP defined here. Both IPv4 and IPv6 and their respective ranges are allowed.
 ```YAML
   ignore:
-  - '127.0.0.1'
-  - 'localhost'
-  - '::1'
+  - '127.0.0.0/8'
+  - '::1/128'
 ```
 
 ## General
