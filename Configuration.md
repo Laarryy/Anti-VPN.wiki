@@ -19,9 +19,9 @@ The `connection` section will allow you to configure how the plugin connects to 
 ```
 The `settings` section allows setting the number of connections in the pool and various connection timeout, and lifetime settings.
 
-The `max-pool-size` is the maximum number of connections the plugin will make to a given database. The "min-idle" is the minimum number of connections the plugin will keepalive after non-use. It's generally good practice to keep these two numbers the same.
+The `max-pool-size` is the maximum number of connections the plugin will make to a given storage engine. The "min-idle" is the minimum number of connections the plugin will keep alive after non-use. It's generally good practice to keep these two numbers the same.
 
-The `max-lifetime` is how long a connection will live for before being re-created, and `timeout` is how long the plugin will wait before giving up on a new connection. Generally, you won't need to touch these, but if your database setup is different then you may want to have a second look.
+The `max-lifetime` is how long a connection will live for before being re-created, and `timeout` is how long the plugin will wait before giving up on a new connection. Generally, you won't need to touch these, but if your storage setup is different then you may want to have a second look.
 ```YAML
   settings:
     max-pool-size: 4
@@ -37,23 +37,39 @@ The `order` section tells the plugin in what order you'd like the storage engine
     - 'sqlite'
 ```
 
-## Redis/RabbitMQ
-The "Redis" and "RabbitMQ" sections allow you to connect to an existing Redis or RabbitMQ installation so they may be used for cache storage or to push instant updates across servers.
-
-If you use Redis, set "enabled" here to true and fill in the address (+port, if needed) and password (if needed) for the Redis installation.
+## Messaging
+The `messaging` section allows you to connect to an existing messaging engine so they may be used to push instant updates across the network.
 ```YAML
-redis:
-  enabled: false
-  address: '127.0.0.1:6379'
-  password: ''
+messaging:
 ```
-If you use RabbitMQ, set "enabled" here to true and fill in the address (+port, if needed) and username/password for the Rabbit installation.
+The `engines` section shows various storage engines and their related settings. Each engine's `enabled` must be set to `true` in order for that engine to be picked up in the plugin.
+The `connection` section will allow you to configure how the plugin connects to the messaging engine. Things like virtualhost or key prefixes, connection properties, and login information can be set here.
 ```YAML
-rabbitmq:
-  enabled: false
-  address: '127.0.0.1:5672'
-  username: 'guest'
-  password: 'guest'
+    rabbitmq:
+      enabled: false
+      connection:
+        address: '127.0.0.1:5672'
+        v-host: '/'
+        username: 'guest'
+        password: 'guest'
+```
+The `settings` section allows setting the number of connections in the pool and various connection timeout, and lifetime settings.
+
+The `max-pool-size` is the maximum number of connections the plugin will make to a given messaging engine. The "min-idle" is the minimum number of connections the plugin will keep alive after non-use. It's generally good practice to keep these two numbers the same.
+
+The `max-lifetime` is how long a connection will live for before being re-created, and `timeout` is how long the plugin will wait before giving up on a new connection. Generally, you won't need to touch these, but if your messaging setup is different then you may want to have a second look.
+```YAML
+  settings:
+    max-pool-size: 4
+    min-idle: 4
+    max-lifetime: 1800000 # 30 minutes
+    timeout: 5000 # 5 seconds
+```
+The `order` section tells the plugin in what order you'd like the messaging engines to be used. In the default config (below), RabbitMQ will be tried first, then Redis. If any of the engines are disabled or cannot function properly, the next in line will be used.
+```YAML
+  order:
+    - 'rabbitmq'
+    - 'redis'
 ```
 
 ## Sources
