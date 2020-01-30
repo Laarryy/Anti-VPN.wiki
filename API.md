@@ -31,7 +31,7 @@ Detect if a provided IP is a VPN (cascade)
 ```Java
 ExternalAPI api = ExternalAPI.getInstance();
 try {
-    if (api.cascade(playerIp)) {
+    if (api.cascade(playerIP)) {
         // VPN or proxy detected
     }
 } catch (APIException ex) {
@@ -43,7 +43,7 @@ Detect if a provided IP is a VPN (consensus)
 ```Java
 ExternalAPI api = ExternalAPI.getInstance();
 try {
-    if (api.consensus(playerIp) >= threshold) { // Anywhere from 0.0 to 1.0
+    if (api.consensus(playerIP) >= threshold) { // Anywhere from 0.0 to 1.0
         // VPN or proxy detected
     }
 } catch (APIException ex) {
@@ -55,7 +55,7 @@ Detect if a player is using an MCLeaks account
 ```Java
 ExternalAPI api = ExternalAPI.getInstance();
 try {
-    if (api.isMCLeaks(player)) {
+    if (api.isMCLeaks(playerID)) {
         // MCLeaks account detected
     }
 } catch (APIException ex) {
@@ -67,7 +67,7 @@ See which sources detect a given IP as a VPN
 ```Java
 ExternalAPI api = ExternalAPI.getInstance();
 try {
-    Map<String, Optional<Boolean>> response = api.testAllSources(playerIp);
+    Map<String, Optional<Boolean>> response = api.testAllSources(playerIP);
     for (Map.Entry<String, Optional<Boolean>> kvp : response.entrySet()) {
         // kvp.getKey() is the service name
         // kvp.getValue() is an optional boolean- if not provided, the source gave an error/failure result instead
@@ -81,7 +81,7 @@ Get the most updated result from a specified source
 ```Java
 ExternalAPI api = ExternalAPI.getInstance();
 try {
-    if (api.getSourceResult(playerIp, "shodan")) {
+    if (api.getSourceResult(playerIP, "shodan")) {
         // VPN or proxy detected
     }
 } catch (APIException ex) {
