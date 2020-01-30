@@ -78,24 +78,26 @@ Sources are how the plugin determines whether or not an IP is "bad"- sadly, the 
 ```YAML
 sources:
 ```
-The "cacheTime" defines how long to keep IP results for before forcibly fetching new results from sources. As the internet changes frequently, keeping these values for too long may give you bad results. However, not keeping these values for long enough will force the plugin to continually fetch new results and will run you out of source credits (or make the sources very angry with you) very quickly.
+The `cacheTime` defines how long to keep IP results for before forcibly fetching new results from sources. As the internet changes frequently, keeping these values for too long may give you bad results. However, not keeping these values for long enough will force the plugin to continually fetch new results and will run you out of source credits (or make the sources very angry with you) very quickly.
 ```YAML
   cacheTime: '6hours'
 ```
-The "order" is used in "cascade" mode ([explained below](https://github.com/egg82/AntiVPN/wiki/Configuration#Action)). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
+The `order` is used in `cascade` mode ([explained below](https://github.com/egg82/AntiVPN/wiki/Configuration#Action)). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
 ```YAML
   order:
-  - 'iphub'
   - 'proxycheck'
-  - 'iphunter'
-  - 'getipintel'
+  - 'iptrooper'
   - 'ipqualityscore'
+  - 'getipintel'
+  - 'iphub'
+  - 'iphunter'
   - 'vpnblocker'
-  - 'teoh'
+  - 'ip2proxy'
   - 'shodan'
+  - 'teoh'
   - 'ipwarner'
 ```
-The sections below outline various sources for your use. Each section will be slightly different due to the way the services work, but the config does a good job at explaining what each option does. Each source will also have an "enabled" option defining whether or not to actually use the source.
+The sections below outline various sources for your use. Each section will be slightly different due to the way the services work, but the config does a good job at explaining what each option does. Each source will also have an `enabled` option defining whether or not to actually use the source.
 
 You'll also notice that each source section has a header with some numbers. These numbers represent the overall "accuracy" of each source as tested on the dates provided.
 ```YAML
@@ -103,6 +105,16 @@ You'll also notice that each source section has a header with some numbers. Thes
     enabled: false
     Y: ''
     Z: 1
+```
+
+## MCLeaks
+Since the plugin now has the ability to block and/or detect MCLeaks accounts, there's a new section for it. It's fairly straightforward in that it's similar to the `sources` section.
+```YAML
+mcleaks:
+```
+The `cacheTime` defines how long to keep MCLeaks results for before forcibly fetching new results from the API. As Minecraft can change fairly frequently and accounts are lost and recovered, keeping these values for too long may give you bad results. However, not keeping these values for long enough will force the plugin to continually fetch new results and will run you out of credits very quickly.
+```YAML
+  cacheTime: '1day'
 ```
 
 ## Action
