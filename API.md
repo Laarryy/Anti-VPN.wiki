@@ -19,11 +19,11 @@ ExternalAPI api = ExternalAPI.getInstance();
 ```
 API methods
 ```Java
-long getCurrentSQLTime() throws APIException;
 Map<String, Optional<Boolean>> testAllSources(String ip) throws APIException; // WARNING: Does not cache results
 boolean getSourceResult(String ip, String sourceName) throws APIException; // WARNING: Does not cache results
-double consensus(String ip, [boolean expensive]) throws APIException;
 boolean cascade(String ip, [boolean expensive]) throws APIException;
+double consensus(String ip, [boolean expensive]) throws APIException;
+boolean isMCLeaks(UUID playerID) throws APIException;
 ```
 
 ## Examples
@@ -45,6 +45,18 @@ ExternalAPI api = ExternalAPI.getInstance();
 try {
     if (api.consensus(playerIp) >= threshold) { // Anywhere from 0.0 to 1.0
         // VPN or proxy detected
+    }
+} catch (APIException ex) {
+    // Handle exception
+}
+```
+
+Detect if a player is using an MCLeaks account
+```Java
+ExternalAPI api = ExternalAPI.getInstance();
+try {
+    if (api.isMCLeaks(player)) {
+        // MCLeaks account detected
     }
 } catch (APIException ex) {
     // Handle exception
