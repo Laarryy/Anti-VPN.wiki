@@ -20,6 +20,7 @@ Contents
   * [Connection](https://github.com/egg82/AntiVPN/wiki/Configuration#Connection)
   * [Action](https://github.com/egg82/AntiVPN/wiki/Configuration#Action)
   * [General](https://github.com/egg82/AntiVPN/wiki/Configuration#General)
+* Languages
 * Commands
 * Permissions
 * [FAQ](https://github.com/egg82/AntiVPN/wiki/FAQ)
