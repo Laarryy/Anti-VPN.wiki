@@ -64,7 +64,7 @@ In any case, you can fix the issue by [disabling the source or switching to `con
 **You may also whitelist the player by giving them the permission node `avpn.bypass` (recommended) or whitelist the IP by adding it to the `ignore` section of the configuration file (NOT recommended)**
 
 ## Errors
-#### `Cascade had no valid/usable sources.` or `Consensus had no valid/usable sources.`
+#### `Cascade had no valid/usable sources.` or `Consensus had no valid/usable sources.` or frequent `Could not get result from X`
 
 This means one of several things:
 * You've run out of "credits" with each source you have enabled (most likely)
