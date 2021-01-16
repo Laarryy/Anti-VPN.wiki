@@ -3,14 +3,23 @@ The developer API is fairly simple and straight-forward, so I'll leave you with 
 ## Maven
 To include the plugin into your Maven project, just use the repository and link below.
 ```XML
-<repository>
-  <id>egg82-ninja</id>
-  <url>https://www.myget.org/F/egg82-java/maven/</url>
-</repository>
-```
-Link to latest version is available [here](https://www.myget.org/feed/egg82-java/package/maven/me.egg82/antivpn-common).
+<repositories>
+  <repository>
+    <id>egg82-nexus</id>
+    <url>https://nexus.egg82.me/repository/maven-releases/</url>
+  </repository>
+</repositories>
 
-Make sure to use `<scope>provided</scope>` when adding the dependency!
+<dependencies>
+  <dependency>
+    <groupId>me.egg82</groupId>
+    <artifactId>antivpn-api</artifactId>
+    <version>LATEST-VERSION</version>
+    <scope>provided</scope>
+  </dependency>
+</dependencies>
+```
+Link to the latest version is available [here](https://nexus.egg82.me/service/rest/repository/browse/maven-releases/me/egg82/antivpn-api/).
 
 ## Documentation
 Get the API instance.
