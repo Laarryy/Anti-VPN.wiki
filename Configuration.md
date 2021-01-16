@@ -4,15 +4,15 @@ The `storage` section is how Anti-VPN stores long-term data. Let's break the sec
 ```YAML
 storage:
 ```
-The `engines` section shows various storage engines and their related settings. Each engine's `enabled` must be set to `true` in order for that engine to be picked up in the plugin.
-The `connection` section will allow you to configure how the plugin connects to the storage engine. Things like table or key prefixes, connection properties, and login information can be set here.
+The `engines` section shows various storage engines and their related settings. Each engine's `enabled` must be set to `true` in order for that engine to be used in the plugin.
+The `connection` section will allow you to configure how the plugin connects to the storage engine. Things like connection properties and login information can be set here.
 ```YAML
-    mysql:
+   engine1:
+      type: 'mysql'
       enabled: false
       connection:
         address: '127.0.0.1:3306'
         database: 'anti_vpn'
-        prefix: 'avpn_'
         username: ''
         password: ''
         options: 'useSSL=false&useUnicode=true&characterEncoding=utf8'
@@ -26,26 +26,26 @@ The `max-lifetime` is how long a connection will live for before being re-create
   settings:
     max-pool-size: 4
     min-idle: 4
-    max-lifetime: 1800000 # 30 minutes
-    timeout: 5000 # 5 seconds
+    max-lifetime: '30minutes'
+    timeout: '5seconds'
 ```
-The `order` section tells the plugin in what order you'd like the storage engines to be used. In the default config (below), MySQL will be tried first, then Redis, then SQLite. If any of the engines are disabled or cannot function properly, the next in line will be used.
+The `order` section tells the plugin in what order you'd like the storage engines to be used. In the default config (below), `engine1` will be tried first, then `engine2`. If any of the engines are disabled or cannot function properly, the next in line will be used.
 ```YAML
   order:
-    - 'mysql'
-    - 'redis'
-    - 'sqlite'
+    - 'engine1'
+    - 'engine2'
 ```
 
 ## Messaging
-The `messaging` section allows you to connect to an existing messaging engine so they may be used to push instant updates across the network.
+The `messaging` section allows you to connect to an existing messaging engine so they may be used to push instant updates across a network.
 ```YAML
 messaging:
 ```
 The `engines` section shows various storage engines and their related settings. Each engine's `enabled` must be set to `true` in order for that engine to be picked up in the plugin.
 The `connection` section will allow you to configure how the plugin connects to the messaging engine. Things like virtual-host or key prefixes, connection properties, and login information can be set here.
 ```YAML
-    rabbitmq:
+    engine1:
+      type: 'rabbitmq'
       enabled: false
       connection:
         address: '127.0.0.1:5672'
@@ -62,14 +62,8 @@ The `max-lifetime` is how long a connection will live for before being re-create
   settings:
     max-pool-size: 4
     min-idle: 4
-    max-lifetime: 1800000 # 30 minutes
-    timeout: 5000 # 5 seconds
-```
-The `order` section tells the plugin in what order you'd like the messaging engines to be used. In the default config (below), RabbitMQ will be tried first, then Redis. If any of the engines are disabled or cannot function properly, the next in line will be used.
-```YAML
-  order:
-    - 'rabbitmq'
-    - 'redis'
+    max-lifetime: '30minutes'
+    timeout: '5seconds'
 ```
 
 ## Sources
@@ -87,15 +81,15 @@ The `order` is used in `cascade` mode ([explained below](https://github.com/egg8
   order:
   - 'proxycheck'
   - 'iptrooper'
-  - 'ipqualityscore'
   - 'getipintel'
+  - 'ipqualityscore'
   - 'iphub'
   - 'iphunter'
   - 'vpnblocker'
   - 'ip2proxy'
   - 'shodan'
+  - 'ipinfo'
   - 'teoh'
-  - 'ipwarner'
 ```
 The sections below outline various sources for your use. Each section will be slightly different due to the way the services work, but the config does a good job at explaining what each option does. Each source will also have an `enabled` option defining whether or not to actually use the source.
 
@@ -179,7 +173,7 @@ The `threads` option defines how many simultaneous connections can be used with 
 ```
 The `timeout` here determines how long each thread will try to connect to an API before giving up and erroring out. You want this fairly low so you're not trying to hang on to a connection that just won't work, but high enough that you don't try to disconnect before the service responds. Some services can be a bit slow on bad days.
 ```YAML
-  timeout: 5000 # 5 seconds
+  timeout: '5seconds'
 ```
 
 ## General
