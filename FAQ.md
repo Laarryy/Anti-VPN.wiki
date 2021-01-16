@@ -59,20 +59,26 @@ The scenarios are as follows:
 
 In any case, you can fix the issue by [disabling the source or switching to `consensus` mode in the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources). You may also whitelist the player by giving them the permission node `avpn.bypass` (recommended) or whitelist the IP by adding it to the `ignore` section of the configuration file (**NOT** recommended)
 
-**tl;dr Most likely you are using `cascade` mode and your primary source is returning bad results. [Modify the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) and either switch to `consensus` mode or disable any sources giving "bad" results.**
+#### tl;dr
 
-**You may also whitelist the player by giving them the permission node `avpn.bypass` (recommended) or whitelist the IP by adding it to the `ignore` section of the configuration file (NOT recommended)**
+Most likely you are using `cascade` mode and your primary source is returning bad results. [Modify the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) and either switch to `consensus` mode or disable any sources giving "bad" results.
+
+You may also whitelist the player by giving them the permission node `avpn.bypass` (recommended) or whitelist the IP by adding it to the `ignore` section of the configuration file (NOT recommended)
 
 ## Errors
-#### `Cascade had no valid/usable sources.` or `Consensus had no valid/usable sources.` or frequent `Could not get result from X`
+#### `No sources were available to query.` or frequent `Source X returned an error.`
 
 This means one of several things:
 * You've run out of "credits" with the sources you have enabled (most likely)
 * You don't have a valid **outbound** internet connection (DNS/firewall issues, somewhat-likely)
 * All of the sources you've enabled in the config have returned errors (unlikely)
 
-Test your sources with `/avpn test <ip>` - you will likely see most or all of them return with the message `"Source error"`
+Normally, simply reading the error message thrown in the console is enough to get an idea of what happened.
+
+Test your sources with `/avpn test <ip>` - you will likely see most or all of them return with the message `"Error"`
 
 In order to fix this, [check each source you have enabled in the configuration file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) and see if you've run out of "credits" with each source. In the most likely scenario, you have too many players logging in (your network is too large for the sources you currently have). You will either require more sources to be enabled or API keys with larger limits with sources you currently have enabled. It is recommended that you do both. Then double-check your outbound internet if you can, and reload the plugin.
 
-**tl;dr [Modify the config.yml file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) to enable more sources and/or add API keys with larger limits. Also check your outbound firewall/DNS if you can.**
+#### tl;dr
+
+[Modify the config.yml file](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) to enable more sources and/or add API keys with larger limits. Also check your outbound firewall/DNS if you can.
