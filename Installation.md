@@ -14,7 +14,7 @@ In order for data to sync, you **must** be using a remote storage option (outlin
 You can enable as many different storage and messaging engines as you'd like simultaneously with no issues or incompatibility. It is recommended to use as many as you can in order to ensure that if anything drops off the network, the plugin will continue to function normally.
 
 ## Storage
-There are multiple ways Anti-VPN can store data, and more are coming soon! The storage type may be changed in the configuration file as outlined [here](https://github.com/egg82/AntiVPN/wiki/Configuration#Storage).
+There are multiple ways Anti-VPN can store data, and more are coming soon! Storage services may be configured in the configuration file as outlined [here](https://github.com/egg82/AntiVPN/wiki/Configuration#Storage).
 
 Currently, the options are:
 * Remote
@@ -25,6 +25,15 @@ Currently, the options are:
   * SQLite
 
 The current default is `SQLite`.
+
+## Messaging
+Anti-VPN can instantly share data between servers across a network using several configurable messaging engines. This prevents redundant checks and possible data inconsistencies between servers on a network. Messaging services may be configured in the configuration file as outlined [here](https://github.com/egg82/AntiVPN/wiki/Configuration#Messaging).
+
+Currently, the options are:
+* RabbitMQ
+* Redis
+
+The current default is none/disabled.
 
 ## Requirements
 Anti-VPN has just a couple of requirements. The *vast* majority of servers will meet these requirements already.
