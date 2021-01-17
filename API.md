@@ -35,12 +35,12 @@ IPManager ipManager = VPNAPIProvider.getInstance().getIPManager();
 
 // Get consensus value for an IP, using Anti-VPN's cache
 try {
-  return ipManager.consensus(player.getAddress(), true)
-           .exceptionally(this::handleException)
-           .join() >= ipManager.getMinConsensusValue();
-} catch (CompletionException ignored) { }
-catch (APIException ex) {
-  logger.error(ex.getMessage());
+  Double val = player.getAddress(), true).get();
+  return ipManager.consensus(val != null && val >= ipManager.getMinConsensusValue();
+} catch (InterruptedException ignored) {
+  Thread.currentThread().interrupt();
+} catch (ExecutionException | CancellationException ex) {
+  ex.printStackTrace();
 }
 
 // Get cascade value for an IP, using Anti-VPN's cache
