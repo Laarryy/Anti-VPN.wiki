@@ -20,6 +20,7 @@ To include the plugin into your Maven project, just use the repository and link 
 </dependencies>
 ```
 Link to the latest version is available [here](https://nexus.egg82.me/service/rest/repository/browse/maven-releases/me/egg82/antivpn-api/).
+Javadocs are available from the same repository, so IDEs should be able to pick those up automatically.
 
 ## Examples
 
@@ -34,7 +35,7 @@ IPManager ipManager = VPNAPIProvider.getInstance().getIPManager();
 
 // Get consensus value for an IP, using Anti-VPN's cache
 try {
-  return ipManager.consensus(ip, true)
+  return ipManager.consensus(player.getAddress(), true)
            .exceptionally(this::handleException)
            .join() >= ipManager.getMinConsensusValue();
 } catch (CompletionException ignored) { }
@@ -44,7 +45,7 @@ catch (APIException ex) {
 
 // Get cascade value for an IP, using Anti-VPN's cache
 try {
-  return ipManager.cascade(ip, true)
+  return ipManager.cascade(player.getAddress(), true)
            .exceptionally(this::handleException)
            .join();
 } catch (CompletionException ignored) { }
@@ -61,7 +62,7 @@ PlayerManager playerManager = VPNAPIProvider.getInstance().getPlayerManager();
 
 // Get MCLeaks result for a player, using Anti-VPN's cache
 try {
-  return playerManager.checkMcLeaks(v, true)
+  return playerManager.checkMcLeaks(player.getUniqueId(), true)
            .exceptionally(this::handleException)
            .join();
 } catch (CompletionException ignored) { }
@@ -75,6 +76,35 @@ if (!playerManager.kickForMcLeaks(player.getName(), player.getUniqueId(), player
 ### Source manager
 ```Java
 SourceManager sourceManager = VPNAPIProvider.getInstance().getSourceManager();
+
+// Try a specific source for a result
+Source<GetIPIntelModel> getIpIntel = sourceManager.getSource("getipintel", GetIPIntelModel.class);
+try {
+  return getIpIntel.getResult(player.getAddress())
+           .exceptionally(this::handleException)
+           .join();
+} catch (CompletionException ignored) { }
+
+// Get a raw response from a specific source
+Source<GetIPIntelModel> getIpIntel = sourceManager.getSource("getipintel", GetIPIntelModel.class);
+try {
+  return getIpIntel.getRawResponse(player.getAddress())
+           .exceptionally(this::handleException)
+           .join();
+} catch (CompletionException ignored) { }
+
+// Add your own source (yes, this affects Anti-VPN commands and behavior as well)
+if (!sourceManager.registerSource(mySource)) {
+  logger.error("Could not register custom source.");
+}
+
+// Remove a source (yes, this affects Anti-VPN commands and behavior as well)
+if (!sourceManager.deregisterSource(source)) {
+  logger.error("Could not deregister source.");
+}
+
+// Get a list of all available sources
+return sourceManager.getSources();
 ```
 
 ### Event bus
