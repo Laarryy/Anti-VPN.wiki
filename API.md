@@ -45,10 +45,12 @@ try {
 
 // Get cascade value for an IP, using Anti-VPN's cache
 try {
-  return ipManager.cascade(player.getAddress(), true)
-           .exceptionally(this::handleException)
-           .join();
-} catch (CompletionException ignored) { }
+  return Boolean.TRUE.equals(ipManager.cascade(player.getAddress(), true).get());
+} catch (InterruptedException ignored) {
+  Thread.currentThread().interrupt();
+} catch (ExecutionException | CancellationException ex) {
+  ex.printStackTrace();
+}
 
 // Kick a player and/or run configured commands for VPN usage
 if (!ipManager.kickForVpn(player.getName(), player.getUniqueId(), player.getAddress())) {
