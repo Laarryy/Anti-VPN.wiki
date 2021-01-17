@@ -110,4 +110,21 @@ return sourceManager.getSources();
 ### Event bus
 ```Java
 MBassador<VPNEvent> eventBus = VPNAPIProvider.getInstance().getEventBus();
+
+// Implement listener for various events
+@Listener(references = References.Strong)
+class SimpleListener {
+    @Handler
+    public void handle(SourceRegisterEvent file){
+      // do something synchronously
+    }
+    @Handler(delivery = Invoke.Asynchronously)
+    public void expensiveOperation(APIReloadEvent file){
+      // do something asynchronously
+    }
+}
+
+eventBus.subscribe(new SimpleListener());
 ```
+
+More documentation on the Mbassador event bus [here](https://github.com/bennidi/mbassador).
