@@ -34,6 +34,14 @@ VPNAPI api = VPNAPIProvider.getInstance();
 IPManager ipManager = VPNAPIProvider.getInstance().getIPManager();
 
 // Get consensus value for an IP, using Anti-VPN's cache
+ipManager.consensus(player.getAddress(), true).thenAcceptAsync(val -> {
+  if (val != null && val >= ipManager.getMinConsensusValue()) {
+    // Do something
+  }
+});
+
+// Get consensus value for an IP, using Anti-VPN's cache
+// Note: This stalls the executing thread until the result is fetched
 try {
   Double val = player.getAddress(), true).get();
   return ipManager.consensus(val != null && val >= ipManager.getMinConsensusValue();
@@ -44,6 +52,14 @@ try {
 }
 
 // Get cascade value for an IP, using Anti-VPN's cache
+ipManager.cascade(player.getAddress(), true).thenAcceptAsync(val -> {
+  if (Boolean.TRUE.equals(val)) {
+    // Do something
+  }
+});
+
+// Get cascade value for an IP, using Anti-VPN's cache
+// Note: This stalls the executing thread until the result is fetched
 try {
   return Boolean.TRUE.equals(ipManager.cascade(player.getAddress(), true).get());
 } catch (InterruptedException ignored) {
@@ -63,6 +79,14 @@ if (!ipManager.kickForVpn(player.getName(), player.getUniqueId(), player.getAddr
 PlayerManager playerManager = VPNAPIProvider.getInstance().getPlayerManager();
 
 // Get MCLeaks result for a player, using Anti-VPN's cache
+playerManager.checkMcLeaks(player.getUniqueId(), true).thenAcceptAsync(val -> {
+  if (Boolean.TRUE.equals(val)) {
+    // Do something
+  }
+});
+
+// Get MCLeaks result for a player, using Anti-VPN's cache
+// Note: This stalls the executing thread until the result is fetched
 try {
   return Boolean.TRUE.equals(playerManager.checkMcLeaks(player.getUniqueId(), true).get());
 } catch (InterruptedException ignored) {
