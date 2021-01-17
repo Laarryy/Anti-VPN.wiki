@@ -64,10 +64,12 @@ PlayerManager playerManager = VPNAPIProvider.getInstance().getPlayerManager();
 
 // Get MCLeaks result for a player, using Anti-VPN's cache
 try {
-  return playerManager.checkMcLeaks(player.getUniqueId(), true)
-           .exceptionally(this::handleException)
-           .join();
-} catch (CompletionException ignored) { }
+  return Boolean.TRUE.equals(playerManager.checkMcLeaks(player.getUniqueId(), true).get());
+} catch (InterruptedException ignored) {
+  Thread.currentThread().interrupt();
+} catch (ExecutionException | CancellationException ex) {
+  ex.printStackTrace();
+}
 
 // Kick a player and/or run configured commands for MCLeaks usage
 if (!playerManager.kickForMcLeaks(player.getName(), player.getUniqueId(), player.getAddress())) {
@@ -82,18 +84,22 @@ SourceManager sourceManager = VPNAPIProvider.getInstance().getSourceManager();
 // Try a specific source for a result
 Source<GetIPIntelModel> getIpIntel = sourceManager.getSource("getipintel", GetIPIntelModel.class);
 try {
-  return getIpIntel.getResult(player.getAddress())
-           .exceptionally(this::handleException)
-           .join();
-} catch (CompletionException ignored) { }
+  return Boolean.TRUE.equals(getIpIntel.getResult(player.getAddress()).join());
+} catch (InterruptedException ignored) {
+  Thread.currentThread().interrupt();
+} catch (ExecutionException | CancellationException ex) {
+  ex.printStackTrace();
+}
 
 // Get a raw response from a specific source
 Source<GetIPIntelModel> getIpIntel = sourceManager.getSource("getipintel", GetIPIntelModel.class);
 try {
-  return getIpIntel.getRawResponse(player.getAddress())
-           .exceptionally(this::handleException)
-           .join();
-} catch (CompletionException ignored) { }
+  return getIpIntel.getRawResponse(player.getAddress()).get();
+} catch (InterruptedException ignored) {
+  Thread.currentThread().interrupt();
+} catch (ExecutionException | CancellationException ex) {
+  ex.printStackTrace();
+}
 
 // Add your own source (yes, this affects Anti-VPN commands and behavior as well)
 if (!sourceManager.registerSource(mySource)) {
