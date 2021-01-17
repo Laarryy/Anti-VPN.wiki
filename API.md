@@ -21,79 +21,63 @@ To include the plugin into your Maven project, just use the repository and link 
 ```
 Link to the latest version is available [here](https://nexus.egg82.me/service/rest/repository/browse/maven-releases/me/egg82/antivpn-api/).
 
-## Documentation
-Get the API instance.
-```Java
-ExternalAPI api = ExternalAPI.getInstance();
-```
-API methods
-```Java
-Map<String, Optional<Boolean>> testAllSources(String ip) throws APIException; // WARNING: Does not cache results
-boolean getSourceResult(String ip, String sourceName) throws APIException; // WARNING: Does not cache results
-boolean cascade(String ip) throws APIException;
-double consensus(String ip) throws APIException;
-boolean isMCLeaks(UUID playerID) throws APIException;
-```
-
 ## Examples
-Detect if a provided IP is a VPN (cascade)
+
+### Get the API instance.
 ```Java
-ExternalAPI api = ExternalAPI.getInstance();
+VPNAPI api = VPNAPIProvider.getInstance();
+```
+
+### IP manager
+```Java
+IPManager ipManager = VPNAPIProvider.getInstance().getIPManager();
+
+// Get consensus value for an IP, using Anti-VPN's cache
 try {
-    if (api.cascade(playerIP)) {
-        // VPN or proxy detected
-    }
-} catch (APIException ex) {
-    // Handle exception
+  return ipManager.consensus(ip, true)
+           .exceptionally(this::handleException)
+           .join() >= ipManager.getMinConsensusValue();
+} catch (CompletionException ignored) { }
+catch (APIException ex) {
+  logger.error(ex.getMessage());
+}
+
+// Get cascade value for an IP, using Anti-VPN's cache
+try {
+  return ipManager.cascade(ip, true)
+           .exceptionally(this::handleException)
+           .join();
+} catch (CompletionException ignored) { }
+
+// Kick a player and/or run configured commands for VPN usage
+if (!ipManager.kickForVpn(player.getName(), player.getUniqueId(), player.getAddress())) {
+  logger.warn("Could not kick player/run commands for VPN usage.");
 }
 ```
 
-Detect if a provided IP is a VPN (consensus)
+### Player manager
 ```Java
-ExternalAPI api = ExternalAPI.getInstance();
+PlayerManager playerManager = VPNAPIProvider.getInstance().getPlayerManager();
+
+// Get MCLeaks result for a player, using Anti-VPN's cache
 try {
-    if (api.consensus(playerIP) >= threshold) { // Anywhere from 0.0 to 1.0
-        // VPN or proxy detected
-    }
-} catch (APIException ex) {
-    // Handle exception
+  return playerManager.checkMcLeaks(v, true)
+           .exceptionally(this::handleException)
+           .join();
+} catch (CompletionException ignored) { }
+
+// Kick a player and/or run configured commands for MCLeaks usage
+if (!playerManager.kickForMcLeaks(player.getName(), player.getUniqueId(), player.getAddress())) {
+  logger.warn("Could not kick player/run commands for MCLeaks usage.");
 }
 ```
 
-Detect if a player is using an MCLeaks account
+### Source manager
 ```Java
-ExternalAPI api = ExternalAPI.getInstance();
-try {
-    if (api.isMCLeaks(playerID)) {
-        // MCLeaks account detected
-    }
-} catch (APIException ex) {
-    // Handle exception
-}
+SourceManager sourceManager = VPNAPIProvider.getInstance().getSourceManager();
 ```
 
-See which sources detect a given IP as a VPN
+### Event bus
 ```Java
-ExternalAPI api = ExternalAPI.getInstance();
-try {
-    Map<String, Optional<Boolean>> response = api.testAllSources(playerIP);
-    for (Map.Entry<String, Optional<Boolean>> kvp : response.entrySet()) {
-        // kvp.getKey() is the service name
-        // kvp.getValue() is an optional boolean- if not provided, the source gave an error/failure result instead
-    }
-} catch (APIException ex) {
-    // Handle exception
-}
-```
-
-Get the most updated result from a specified source
-```Java
-ExternalAPI api = ExternalAPI.getInstance();
-try {
-    if (api.getSourceResult(playerIP, "shodan")) {
-        // VPN or proxy detected
-    }
-} catch (APIException ex) {
-    // Error- ran out of credits, too many attempts, etc etc
-}
+MBassador<VPNEvent> eventBus = VPNAPIProvider.getInstance().getEventBus();
 ```
