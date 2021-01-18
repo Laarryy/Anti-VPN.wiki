@@ -34,7 +34,11 @@ VPNAPI api = VPNAPIProvider.getInstance();
 IPManager ipManager = VPNAPIProvider.getInstance().getIPManager();
 
 // Get consensus value for an IP, using Anti-VPN's cache
-ipManager.consensus(player.getAddress(), true).thenAcceptAsync(val -> {
+ipManager.consensus(player.getAddress(), true).whenCompleteAsync((val, ex) -> {
+  if (ex != null) {
+    ex.printStackTrace();
+    return;
+  }
   if (val != null && val >= ipManager.getMinConsensusValue()) {
     // Do something
   }
@@ -52,7 +56,11 @@ try {
 }
 
 // Get cascade value for an IP, using Anti-VPN's cache
-ipManager.cascade(player.getAddress(), true).thenAcceptAsync(val -> {
+ipManager.cascade(player.getAddress(), true).whenCompleteAsync((val, ex) -> {
+  if (ex != null) {
+    ex.printStackTrace();
+    return;
+  }
   if (Boolean.TRUE.equals(val)) {
     // Do something
   }
@@ -79,7 +87,11 @@ if (!ipManager.kickForVpn(player.getName(), player.getUniqueId(), player.getAddr
 PlayerManager playerManager = VPNAPIProvider.getInstance().getPlayerManager();
 
 // Get MCLeaks result for a player, using Anti-VPN's cache
-playerManager.checkMcLeaks(player.getUniqueId(), true).thenAcceptAsync(val -> {
+playerManager.checkMcLeaks(player.getUniqueId(), true).whenCompleteAsync((val, ex) -> {
+  if (ex != null) {
+    ex.printStackTrace();
+    return;
+  }
   if (Boolean.TRUE.equals(val)) {
     // Do something
   }
