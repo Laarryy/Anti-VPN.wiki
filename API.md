@@ -19,7 +19,22 @@ To include the plugin into your Maven project, just use the repository and link 
   </dependency>
 </dependencies>
 ```
-Link to the latest version is available [here](https://nexus.egg82.me/service/rest/repository/browse/maven-releases/me/egg82/antivpn-api/).
+Link to the latest version is available [here](https://nexus.egg82.me/service/rest/repository/browse/maven-releases/me/egg82/antivpn-api/).<br/>
+Javadocs are available from the same repository, so IDEs should be able to pick those up automatically.
+
+## Gradle
+```Gradle
+repositories {
+    maven {
+        url 'https://nexus.egg82.me/repository/maven-releases/'
+    }
+}
+
+dependencies {
+    compileOnly 'me.egg82:antivpn-api:LATEST-VERSION'
+}
+```
+Link to the latest version is available [here](https://nexus.egg82.me/service/rest/repository/browse/maven-releases/me/egg82/antivpn-api/).<br/>
 Javadocs are available from the same repository, so IDEs should be able to pick those up automatically.
 
 ## Examples
