@@ -62,7 +62,7 @@ ipManager.consensus(player.getAddress(), true).whenCompleteAsync((val, ex) -> {
 // Get consensus value for an IP, using Anti-VPN's cache
 // Note: This stalls the executing thread until the result is fetched
 try {
-  Double val = player.getAddress(), true).get();
+  Double val = ipManager.consensus(player.getAddress(), true).get();
   return ipManager.consensus(val != null && val >= ipManager.getMinConsensusValue();
 } catch (InterruptedException ignored) {
   Thread.currentThread().interrupt();
