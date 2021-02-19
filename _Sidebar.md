@@ -32,6 +32,7 @@ Contents
 * Plugin Support
   * PLAN
   * PlaceholderAPI
+  * LuckPerms/Vault
 
 ### Developers
 * [API](https://github.com/egg82/Anti-VPN/wiki/API)
