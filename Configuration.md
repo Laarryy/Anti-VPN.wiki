@@ -76,7 +76,7 @@ The `cache-time` defines how long to keep IP results for before forcibly fetchin
 ```YAML
   cache-time: '6hours'
 ```
-The `order` is used in `cascade` mode ([explained below](https://github.com/egg82/AntiVPN/wiki/Configuration#Action)). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
+The `order` is used in `cascade` mode ([explained below](https://github.com/egg82/Anti-VPN/wiki/Configuration#Action)). The default order represents "best-to-worst" as tested by myself, but you may change it if you wish.
 ```YAML
   order:
   - 'proxycheck'
@@ -132,11 +132,11 @@ If you set `kick-message` to an empty value Anti-VPN won't kick players. Similar
 ```
 The algorithm determines how the sources for the default action are to be used. The options are `cascade` or `consensus`.
 
-* When using `cascade` mode, the plugin will run through all the enabled, valid sources [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) one by one and check each as it goes. Once a result is found, it uses that result to determine the validity of an IP (whether or not it's "good" or "bad")
+* When using `cascade` mode, the plugin will run through all the enabled, valid sources [defined above](https://github.com/egg82/Anti-VPN/wiki/Configuration#Sources) one by one and check each as it goes. Once a result is found, it uses that result to determine the validity of an IP (whether or not it's "good" or "bad")
 
   For example, if you have the default order (iphub, proxycheck, getipintel, etc) it will first check iphub. If iphub returns a "failure" result (service is down, ran out of "credits", etc) it will then check proxycheck. It will continue down this list until a source finally responds with a valid result, telling the plugin whether or not the given IP is "good " or "bad".
 
-* When using `consensus` mode the plugin will request a result from every enabled, valid source [defined above](https://github.com/egg82/AntiVPN/wiki/Configuration#Sources) at the same time. Once every source has returned with a result, it will then check the ratio of "good" results vs "bad" results to determine the validity of an IP (whether or not it's "good" or "bad")
+* When using `consensus` mode the plugin will request a result from every enabled, valid source [defined above](https://github.com/egg82/Anti-VPN/wiki/Configuration#Sources) at the same time. Once every source has returned with a result, it will then check the ratio of "good" results vs "bad" results to determine the validity of an IP (whether or not it's "good" or "bad")
 
   For example, if you have only iphub and proxycheck enabled, it will send a request to both of the sources. If iphub says the IP is "bad" and proxycheck says "good" the result will be 0.5 or 50%. If both return "bad" the result will be 1.0 or 100%. Similarly, if both return "good" the result will be 0.0 or "0%"
 
