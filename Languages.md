@@ -1,0 +1,1 @@
+[![Crowdin](https://badges.crowdin.net/anti-vpn/localized.svg)](https://crowdin.com/project/anti-vpn)
